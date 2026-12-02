@@ -269,7 +269,9 @@ Legacy projects without the new direction fields still follow entity rotation.
 
 Only four enabled spots on active entities render, in depth-first last-sibling-first
 scene order. Intensity 0 still occupies a slot; disable a component to free it.
-Only the first selected spot can cast **Shadows**. The scene Quality Shadows switch
+Each of these four spots can cast **Shadows** independently. A single shadow uses
+its selected resolution; multiple shadows use 1024×1024 tiles in a 2048×2048 atlas.
+Each spot keeps its own bias, softness and radius. The scene Quality Shadows switch
 and mesh cast/receive flags must also be on. **Edge Softness** softens the illuminated
 cone boundary; **Soft Shadows** softens the cast shadow. Shadow quality tuning is
 separate from the light's aiming and cone settings.

@@ -55,7 +55,7 @@ your assets. Changing origin or game/campaign IDs can separate old saves from ne
 6. Check save/reopen and one independent export before removing the older installation or backup.
 
 Previous release downloads keep their published bytes and checksums. Online documentation can receive
-clarifications without replacing an archive. Version 1.1.0 includes corrected behavior and stricter
+clarifications without replacing an archive. Version 1.2.0 includes new subsystems, corrected behavior and stricter
 validation across authoring and runtime systems; review the [changelog](../CHANGELOG.md) and test
 your own project before removing the old installation.
 
@@ -64,7 +64,7 @@ your own project before removing the old installation.
 Download the editor ZIP and its matching `.sha256` asset from the same release. On Windows:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 -LiteralPath ./NIB-1.1.0.zip
+Get-FileHash -Algorithm SHA256 -LiteralPath ./NIB-1.2.0.zip
 ```
 
 Compare the complete hash with the checksum file. A matching hash confirms the downloaded bytes;

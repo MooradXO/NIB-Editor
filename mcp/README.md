@@ -10,7 +10,7 @@ rollback recreates the child; it never selects a different object by the same na
 
 The Model Context Protocol (MCP) server lets a compatible local client control the NIB editor.
 It can **build scenes, write scripts, create VFX, run play tests with error reports, and inspect
-screenshots** directly in the open browser editor. The current server exposes **62 tools**; the
+screenshots** directly in the open browser editor. The current server exposes **66 tools**; the
 running server's `tools/list` response is the source of truth.
 
 ---
@@ -120,6 +120,7 @@ the recursive dependencies of its contents; instances expand automatically at ru
 | `create_prefab` | Save an entity subtree as a prefab asset and turn the source entity into a linked instance. Returns `{prefabId, name}` | `entity?` (selected entity by default) |
 | `instantiate_prefab` | Add a prefab instance by ID or name | `prefab`, `position?` |
 | `update_prefab` | Apply an instance to the prefab asset and update **all** live instances | `entity?` (selected entity by default) |
+| `manage_prefab_overrides` | Inspect, set, apply (push local overrides to base `.nibprefab` and sync scene instances), or revert local `prefabOverrides` on a linked prefab instance | `entity?`, `action?` (`inspect`\|`compute`\|`apply`\|`revert`\|`set`), `targetPath?`, `overrides?` |
 | `list_prefabs` | List prefab assets as `[{id, name, type}]` | — |
 
 ### Character rigs
@@ -195,6 +196,8 @@ strokes keep their single patch step. This lets later scene edits reconstruct th
 | `update_component` | Partially patch an existing component | `entity`, `type`, `data` |
 | `remove_component` | Remove a component from an entity | `entity`, `type` |
 | `paint_surface` | Paint a mesh with a dirt/moss/sand/rock texture layer through the SPL texture brush. Adds `SurfacePaint` when absent. Modes: `fill`, `stamp`, and `clear`. Changes persist and support `undo` | `entity`, `surface` (dirt\|moss\|sand\|rock or 0..3), `mode?`, `amount?` 0..1, `uv?` [u,v], `radius?`, `tiling?` |
+| `paint_tilemap` | Edit a `Tilemap2D` grid on an entity: set single or batch tiles, `floodFill` a region, `applyAutotile` 4-bit bitmask rules, clear tiles, or rebuild merged 2D physics colliders (`buildMergedColliderRects`) | `entity`, `action?` (`set`\|`fill`\|`autotile`\|`clear`\|`build_colliders`), `col?`, `row?`, `tileId?`, `tiles?`, `rebuildColliders?` |
+| `bake_navmesh` | Bake a 3D `NavMesh` from static scene geometry (`bakeNavMeshFromScene`), optionally configure an `OffMeshLink`, and return polygon/portal/link statistics | `entity?`, `walkableSlopeDeg?`, `agentHeight?`, `agentRadius?`, `maxStepHeight?`, `offMeshLink?` |
 | `scatter_foliage` | Scatter grass, shrubs, trees, or rocks inside a circle through the FOL foliage brush. Adds a `FoliageLayer` when absent; supports up to 5,000 instances in one lightweight layer | `entity`, `preset?` (grass\|bush\|tree\|rock\|pine), `center?` [x,y,z], `radius?`, `count?` (up to 5000), `scaleMin?`, `scaleMax?`, `clear?` |
 
 ### Scene and scripts
@@ -205,6 +208,7 @@ strokes keep their single patch step. This lets later scene edits reconstruct th
 | `new_scene` | Replace the current scene with `signalHarbor`, `fps`, `racing`, `arcade`, `cards`, `sandbox`, `jungle`, `dungeon`, `neonFrontier`, `horror`, `retroPs1`, `katanaShowcase`, `demoFootprints`, `rigShowcase`, `pbrGround`, `realFoliage`, `empty3d`, `empty2d` (Undo remains available; use the exact ID) | `preset` |
 | `write_script` | Create or update `class Name extends NIB.Script { static params={...}; start(){} update(dt){} fixedUpdate(dt){} }`. The script name must match its Latin-character class name. Returns the compilation result | `name`, `code` |
 | `attach_script` | Attach a script to an entity, optionally overriding `static params` | `entity`, `script`, `props?` |
+| `generate_typescript_defs` | Generate `nib.d.ts` TypeScript declarations for Engine v1.2.0 APIs and typed `static params` interfaces for all project scripts | `includeScripts?`, `writeToProject?`, `path?` |
 | `undo` | Revert the latest scene change | — |
 
 ### Audio

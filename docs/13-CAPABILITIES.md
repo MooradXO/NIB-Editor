@@ -345,8 +345,22 @@ highlights. Texture filtering and an anisotropic material BRDF are separate feat
 
 Directional, point and spot lights, shadow maps, environment lighting, fog, procedural skies and
 HDRI environments support indoor and outdoor scenes. The light budget is one main directional light,
-up to eight point lights and four spot lights; shadow coverage is more restricted, including the sun
-and first supported spot. Point-light shadows and cascaded sun shadows are not supplied.
+up to eight point lights and four spot lights. Each admitted spot can cast an independent shadow. Directional lights support 1–4 shadow cascades on WebGL2 and WebGPU; point-light shadows are not supplied.
+
+With 2–4 cascades, directional coverage follows the camera frustum from `near` to `far`.
+`cascadeSplitLambda` distributes the depth intervals and `cascadeBlend` blends the final
+fraction of each interval into the next. Each cascade renders into its own tile of one
+2×2 depth atlas: `shadowMapSize` is the total atlas size, so each tile has half that
+resolution per axis. `shadowSize` adds twice its value as upstream caster coverage;
+increase it when distant offscreen objects must cast onto visible receivers. The
+single-map mode retains fixed `shadowSize` coverage and the optional `shadow.follow`
+target; multi-cascade coverage follows the camera independently of that target.
+
+Spot shadows use one depth atlas. A single shadow-casting spot uses its authored
+`shadowMapSize`; two to four use a 2048×2048 atlas with 1024×1024 tiles. Each light
+retains its own bias, soft-shadow flag and PCF radius. Shadow toggles and scene
+collection order preserve the association between the light and its tile. The fifth
+collected spot is outside the four-light budget, even when earlier spots do not cast.
 
 Partial scene-setting updates preserve fog fields that are not supplied; `fog: null` disables it.
 Changing the Inspector sky preset preserves authored fog. A complete environment preset from
@@ -553,10 +567,37 @@ Import your own licensed sound files or use procedural sounds in the supplied ex
 
 ## Automate authoring and distribute the result
 
-The optional local MCP server exposes **62 MCP tools** for inspecting and editing projects,
+The optional local MCP server exposes **66 MCP tools** for inspecting and editing projects,
 entities, components, scripts, terrain, prefabs, effects, characters and animation, plus screenshots,
 Play checks and exports. An AI client is optional and separately configured. Its output still needs
 testing; enabling MCP does not make a finished game automatic. See [MCP](05-MCP-AI.md).
+
+### v1.2.0 private development additions
+
+In private source development (roadmap v1.2.0), the engine and editor also provide:
+
+- **Rendering & PostFX**: Cascaded Shadow Maps (CSM, 2–4 cascades) for `DirectionalLight` and multi-light shadow maps for `SpotLight`; cross-backend `ShaderMaterial` (WebGL2 GLSL + WebGPU WGSL, 58/58 component compatibility); local `EnvironmentProbe` with Box-Parallax projection and distance blending; and per-pixel rigid object velocity with Object Motion Blur (`scene.postfx.motionBlur.objectMotionBlur`, default true, and `objectScale`, default 1). On WebGL2 and WebGPU, perspective views combine camera reprojection with independently moving opaque, depth-writing StandardMaterial meshes, including rotation and scale. The velocity pass uses the selected geometry and visible scene depth; offscreen or occluded movers do not blur the static background. Skinned deformation, ShaderMaterial vertex deformation, billboards, alpha cutouts, transparent and non-depth-writing surfaces do not contribute object velocity. Camera reprojection remains available for scene depth. Blur retains the 32-pixel displacement cap, depth-edge rejection and temporal-cut resets; no color history or offscreen reconstruction is promised.
+- **Temporal antialiasing**: Perspective TAA on WebGL2 and WebGPU applies eight Halton subpixel offsets to scene/depth projection before rendering, then accumulates camera-reprojected history with RGB neighborhood clamping and optional CAS. Authored camera matrices, shadow fitting and motion detection stay unjittered. Camera cuts, projection changes, resizing and disabling TAA reset history. Orthographic views skip TAA. Independently moving objects use neighborhood rejection; per-object TAA reprojection and depth-history disocclusion rejection are not implemented.
+- **Navigation, 2D & Vehicles**: 3D multi-level `NavMesh` with `OffMeshLink` jump/drop/climb connections; 2D OBB/convex polygon colliders, `Joint2D`, 16-bit collision masks, CCD, `Tilemap2D` with 4-bit Autotile and merged collider rects, and 2D lighting (`Light2D`); plus 4-wheel Raycast `VehicleController` with spring/damper suspension and parallel arcade steering. Both front wheels use the same steering angle; `trackWidth` and `wheelBase` set the wheel/ray mount positions. Ackermann geometry is not implemented.
+- **Character Animation & Ragdoll**: multi-layer `AnimationGraph` with `BoneMask` and additive layers, `BlendTree1D` and `BlendTree2D` nodes, automatic humanoid bone presets (`Mixamo`, `UE5_Mannequin`, `VRM_Humanoid`) in `CharacterRetarget`, and articulated `Ragdoll` activation/recovery. Rapier creates scene-colliding capsules, limited revolute hinges and spherical joints with world-pose readback and owned cleanup. Cone/twist angular limits and ragdoll self collisions are not supported; standalone Verlet remains a separate ground-height solver. See [Characters](10-CHARACTERS.md#articulated-rapier-ragdolls).
+- **Game UI, Assets, Save & Audio**: `.ttf`/`.woff2` font assets, 9-Slice panels/buttons, Rich Text (`<b>`, `<i>`, `<color>`), `ProgressBar`, `Slider`, `Toggle`, and World-Space 3D `UICanvas`; automatic `.gltf` + `.bin` to `.glb` packing on import and `EXT_meshopt_compression` / `KHR_draco_mesh_compression` decoding; `SaveManager` with FNV-1a checksums and schema migrations; and 3D raycast audio occlusion (`AudioSource.occlusion`, default `false`, with `occlusionLowPassFreq` and `occlusionVolumeFactor`).
+- **Authoring & DX**: linked `.nibprefab` granular `prefabOverrides` with scene-wide synchronization (`syncPrefabInstancesInScene`), automatic `nib.d.ts` TypeScript declaration generation (`tools/generate-dts.mjs`), Multi-Entity Inspector with batch transform/component Undo transactions, smart Hierarchy search (`tag:`, `comp:`, `prefab:`), and 4 additional MCP tools (`bake_navmesh`, `paint_tilemap`, `manage_prefab_overrides`, `generate_typescript_defs`).
+
+Local EnvironmentProbe capture contributes active, material-colored world AABBs to
+the native reflection cube and diffuse SH on both backends. It does not capture
+rendered triangles, texture maps or lighting. Box-Parallax projection currently
+works on WebGL2; the WebGPU projection path remains unsupported. See the
+[capture contract](03-ENGINE.md#explicit-environment-probes-from-saved-scripts).
+
+The 3D NavMesh bake conservatively removes each floor triangle that intersects a
+tagged or named wall, obstacle or ceiling's world bounding box, including agent
+height and radius clearance. Subdivide coarse floor meshes to retain useful
+routes around obstacles: a wall crossing a two-triangle floor can remove both
+triangles. Rotated obstacles use conservative world axis-aligned bounds. Radius
+clearance applies to these blockers; outer floor edges are not eroded, and
+headroom against untagged surfaces is still sampled at triangle centers. A bake
+does not create physics colliders. Use physical geometry for character movement
+and rebake after changing obstacles.
 
 Export all **folder-project levels** as Single HTML with the runtime/resources embedded, or as a Web Project
 ZIP with the files and pinned build configuration needed for web hosting. Folder projects can hold

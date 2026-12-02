@@ -162,7 +162,7 @@ export writes a web project that is served over HTTP during verification.
 
 ## MCP boundary
 
-The stdio MCP server exposes 62 MCP tools. It connects only to the loopback editor bridge, validates
+The stdio MCP server exposes 66 MCP tools. It connects only to the loopback editor bridge, validates
 tool payloads, and uses the same project/editor actions as a human workflow. The server is not a remote
 administration endpoint and does not bypass editor ownership.
 
@@ -172,7 +172,7 @@ administration endpoint and does not bypass editor ownership.
 - No literal Cyrillic or Russian locale declarations in the English-only public tree.
 - No unclassified examples, oversized files, generated outputs, or symlinks.
 - Exported projects resolve assets inside their own artifact.
-- Documentation counts remain synchronized with 364 headless tests and 62 MCP tools.
+- Documentation counts remain synchronized with 364 headless tests and 66 MCP tools.
 
 The internal WebGPU geometry cache owns geometry-id entries, CPU revision snapshots, and complete
 vertex/index buffer bundles. Its restricted host supplies the existing guarded allocation, commit,
