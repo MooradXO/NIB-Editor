@@ -2,7 +2,7 @@
 
 [Documentation](README.md) · [Preset gallery](PRESETS.md)
 
-NIB includes a local MCP server with 62 MCP tools. The server runs over stdio and connects to an open
+NIB includes a local MCP server with 66 MCP tools. The server runs over stdio and connects to an open
 editor through a loopback-only bridge. It is designed for bounded project authoring and inspection,
 not for remote machine administration.
 
@@ -19,7 +19,9 @@ ownership. It does not write directly to browser storage behind the editor's bac
 
 - Project and scene lifecycle: create/open/save projects and scenes.
 - Entity authoring: create, update, parent, duplicate, and delete entities.
-- Components and scripts: attach/configure components and project scripts.
+- Components and scripts: attach/configure components, project scripts, and `generate_typescript_defs`.
+- Navigation and 2D tilemaps: `bake_navmesh` and `paint_tilemap`.
+- Prefabs: `create_prefab`, `instantiate_prefab`, `update_prefab`, `list_prefabs`, and `manage_prefab_overrides`.
 - Terrain and foliage: `create_terrain`, `terrain_raise`, paint, smooth, and foliage operations.
 - Assets: `import_asset` plus project-asset inspection and assignment.
 - Effect resources: read/validate/save/place `.nibfx` definitions and import prepared packages

@@ -12,6 +12,37 @@ full-runtime update/rollback path remain development artifacts. They are not
 included as a stable desktop installer in the browser-editor release. See
 [desktop development](docs/DESKTOP-DEVELOPMENT.md) for qualification and limits.
 
+## [1.2.0] - 2026-12-02
+
+### Added
+
+- **Rendering & WebGPU**: Cascaded Shadow Maps (CSM) for `DirectionalLight` and multi-shadow support for `SpotLight`; cross-backend `ShaderMaterial` (WebGL2 GLSL + WebGPU WGSL, 58/58 component support); box-projected local `EnvironmentProbe`; and per-object velocity buffers with Object Motion Blur.
+- **AI, 2D & Physics**: 3D multi-floor `NavMesh` and `OffMeshLink`; 2D OBB/convex polygon colliders, `Joint2D`, layer masks, CCD, `Tilemap2D` with Autotile, and `Light2D`; plus 4-wheel Raycast `VehicleController`.
+- **Animation & Characters**: multi-layer `AnimationGraph` with `BoneMask` and additive blending, `BlendTree1D` and `BlendTree2D`, automatic `CharacterRetarget` presets, and articulated `Ragdoll`.
+- **UI, Assets, Save & Audio**: `.ttf`/`.woff2` font assets, 9-Slice scaling, Rich Text, `ProgressBar`/`Slider`/`Toggle`, World-Space 3D `UICanvas`, automatic `.gltf` to `.glb` packing and `Meshopt`/`Draco` decoding, `SaveManager`, and 3D raycast audio occlusion.
+- **Prefabs, DX & MCP**: granular `prefabOverrides` with scene synchronization, `tools/generate-dts.mjs` (`nib.d.ts` generator with `static params` inference), Multi-Entity Inspector, smart Hierarchy search (`tag:`, `comp:`, `prefab:`), and 4 new MCP tools (`bake_navmesh`, `paint_tilemap`, `manage_prefab_overrides`, `generate_typescript_defs`, 66 MCP tools total).
+
+### Fixed
+
+- **Authoring, prefabs & history**: protect serialized component discriminators when overriding `data.type` fields, resolve multi-entity Inspector commands by stable entity ID across snapshot boundaries, handle all functional component descriptors without pausing the editor, prevent startup Project Hub timer races after manual dismissal, and coordinate explicit Save with background autosave while retaining external-drift `ERECOVERYCHANGED` protection.
+- **Rendering, UI, audio & physics**: harden WebGL2/WebGPU CSM and SpotLight shadow atlases, local probe parallax, TAA cut reset, motion-blur offscreen/static isolation, HDRI async clear, per-axis texture wrap/sampler keys, Game UI font lifetime and Dropdown keyboard/gamepad activation, 3D audio occlusion with sensor bypass, retargeting finger aliases, and module step boundaries.
+- **Adapters, packaging & tooling**: format numeric React/Vue/Svelte canvas length styles with `px` while preserving unitless CSS properties, include third-party `licenses/` in package freshness manifests, seal Block 4 compatibility fixtures, derive shader-permutation state bounds directly from the live RHI contract, and harden golden provenance/cleanup without relaxing strict thresholds.
+
+### Compatibility and limits
+
+- Back up projects and extract 1.2.0 into a separate folder before copying them.
+  Test save/reopen and an independent game export before retiring the old installation.
+  Corrected behavior and stricter validation can affect projects relying on defects
+  or invalid data. See [upgrades](docs/PUBLISHING.md#upgrade-the-editor).
+- The download remains a browser-editor ZIP requiring Node.js 22.12 or newer and
+  desktop Chromium. A stable desktop installer is not part of this release.
+- Hardware/browser coverage is scoped (Windows x64 / NVIDIA RTX 5060 Ti / Chrome & Edge);
+  Linux/macOS desktop acceptance, physical touch/gamepad hardware, clean Windows VM,
+  trusted Authenticode publisher signing, power-loss and physical VRAM checks are not
+  implied. See [compatibility](docs/COMPATIBILITY.md).
+- No multiplayer, cloud accounts, mobile/store services or public npm SDK are introduced.
+  Previous 1.1.0 and 1.0.1 release archives, licenses and third-party notices remain available.
+
 ## [1.1.0] - 2026-10-17
 
 ### Changed

@@ -429,3 +429,58 @@ HTTP(S) origin when persistent progress is required. Do not store secrets in thi
 Before sharing: save, reopen, Play/Stop, then run an independent export and check the Console.
 Use NIB lifecycle callbacks for game time. If external listeners are necessary, add each once,
 retain its function reference, and remove it in onDestroy.
+
+## Gameplay save identity
+
+`engine.saves` captures entities marked `saveable`, tagged `saveable`, or containing a component with `onSaveState` / `onRestoreState`. A target must still be saveable when restored.
+
+For persistent identity, assign a non-empty string `entity.saveId`, unique within the scene, before saving or restoring. Keep that key stable across game launches and scene revisions. Scene JSON, editor Save/load, Play and HTML export preserve this optional field. For example:
+
+```js
+player.saveId = 'level-1:player';
+player.tags.add('saveable');
+engine.saves.saveSlot('checkpoint');
+// On a later launch, recreate/load the scene with the same saveId first.
+engine.saves.loadSlot('checkpoint', { restoreScene: true });
+```
+
+`saveId` takes precedence over names and supports renamed entities, repeated names and changed creation order. Keys are exact, case-sensitive strings. They are game-authored, not generated automatically. Assign distinct keys to prefab instances or copies if they need independent saves. An ID alone does not opt an entity into saving.
+
+Records without a `saveId`, including older `.nibsave` files, restore by an exact non-empty name only when that name is unique in both the saved records and the live scene. The live uniqueness check includes non-saveable entities. Numeric `Entity.id` values restart in each process/document and are retained in save files only as diagnostic metadata; they never select a restore target.
+
+Missing or ambiguous identities are skipped without applying transforms or component callbacks. A recorded stable key never falls back to a name or numeric ID. Duplicate keys in either side, duplicate legacy names, or multiple saved records resolving to the same live entity are also skipped. Renamed legacy targets therefore need a game-specific migration or explicit matching save IDs; the engine cannot infer their identity safely.
+
+The `.nibsave` format and application-controlled `schemaVersion` remain unchanged. Existing saves remain importable with checksum validation; the safer matching rules apply when restoring them. Save files with the optional keys require this updated runtime for safe matching. Gameplay saves are separate from editor project saves.
+
+## Gameplay save schemas and validation
+
+`SaveManager.schemaVersion` is the game's write version and migration target, not a compatibility validator. `registerMigration(from, to, handler)` registers an increasing version step and raises the target when `to` is higher. `migrateSnapshot` clones its input, follows available steps and recomputes the checksum. A missing step stops the chain without an error: target 3 with only a 1→2 step returns version 2. A snapshot already at version 9 remains version 9 when the target is 3. Neither case establishes that the game can use its data.
+
+`loadSlot` and `importSaveString` check the save container and checksum, then apply those migrations. Loading can persist a partial migration; importing stores the result in the destination slot, including partial or future versions. They do not validate the shape, ranges or meaning of custom data and component state. A valid checksum is not a compatibility or trust check. Migration exceptions propagate to the caller before these methods store or restore the result.
+
+For games requiring an exact schema, load without automatic scene restoration, check the returned version and validate all game data before applying it:
+
+```js
+const snapshot = engine.saves.loadSlot('checkpoint');
+if (snapshot) {
+  if (snapshot.schemaVersion !== engine.saves.schemaVersion) {
+    throw new Error('Unsupported gameplay save schema');
+  }
+  validateGameSnapshot(snapshot); // Your game checks customData, entity and component state.
+  engine.saves.restoreSceneState(engine.scene, snapshot);
+}
+```
+
+This protects the scene, but `loadSlot` may already have stored migrated bytes. If unsupported data must leave persistent storage untouched too, stage the load/import using a separate `SaveManager` with an explicitly supplied temporary `Storage` implementation and the same schema/migrations. Validate its result before saving to the persistent manager or restoring the scene. Do not use the persistent destination slot as a staging area. Checking only inside `onRestoreState` is too late to prevent transform changes; `{ restoreScene: true }` applies transforms and invokes callbacks before `loadSlot` returns. Game validation and migrations are application code and should avoid unrelated side effects.
+
+The racing preset's profile consumer loads custom fields without automatic scene restoration and checks their types/ranges. It does not require an exact snapshot schema or register migrations. Games with incompatible schema revisions need their own version policy; field checks in that preset do not prove compatibility for other games.
+
+## Gameplay save namespaces and older storage
+
+`SaveManager` keeps namespace and slot boundaries distinct, including names containing colons, `:slot:`, quotes or Unicode. Slots must be non-empty strings and are trimmed. Namespace construction retains its existing behavior: `namespace || gameId || 'default'` is converted to a trimmed string, with an empty result becoming `default`. Choose a stable namespace for each game sharing a browser origin.
+
+New writes use a separate `nib:save-v2:` storage key family with a JSON-quoted namespace. Use the slot API instead of constructing storage keys. This key change does not change `.nibsave` or the game's schema version. Older runtimes cannot read the new keys; use `.nibsave` export/import when transferring a save to a different installation.
+
+Legacy `nib:save:` keys remain readable only when the surviving payload has a valid checksum and its exact `namespace` and `slotId` match the requested pair. `hasSlot` and `listSlots` do not rewrite them. Loading promotes a verified legacy save to the new key, retiring the old copy only after the write succeeds. Saving or importing also retires a matching owned legacy copy. A storage failure is reported to the caller; a failed replacement write leaves the old bytes intact.
+
+When two old pairs shared one key, only the last stored payload survives. Its metadata determines ownership; the other pair sees no save. The engine cannot recover already overwritten data. Unidentifiable or corrupt legacy bytes are ignored and preserved for manual recovery. Delete and clear operations never remove such bytes or a neighbor's verified legacy save. A new-format copy takes precedence over a stale legacy copy; deleting or clearing an owned slot removes both copies without resurrecting the older value. Clear returns the number of distinct slots removed.

@@ -734,11 +734,22 @@ Before distributing a game, run the [browser and export acceptance checks](08-TE
 devices and record the backend, content, and known limitations. Headless tests and emitted TypeScript
 declarations do not replace live device checks or a full JavaScript type check.
 
-### Explicit sky probes from saved Scripts
+### Explicit environment probes from saved Scripts
 
 EnvironmentProbe captures the sky, including the Sun disk, atmosphere, clouds and an
-already loaded HDRI. It does not capture scene meshes, local positions or parallax
-volumes. Its diffuse SH and prefiltered specular reflections affect all ordinary
+already loaded HDRI. Global mode captures only the sky. LocalBox mode also captures
+active MeshRenderer objects as material-colored world AABBs around the probe position.
+Those proxies enter the actual radiance cube before specular prefiltering and diffuse
+SH integration on both WebGL2 and WebGPU. This approximation includes material color
+and emissive color/intensity, but not triangles, textures, lighting, skinning or
+per-instance geometry. Capture sampling is capped at 256 pixels per face; larger
+targets expand that mask with nearest sampling and retain the native sky elsewhere.
+Box bounds control projection, not object culling. On both WebGL2 and WebGPU,
+localBox projects specular and clearcoat reflection rays to the box walls, then
+samples the cubemap relative to the probe position. The camera's distance outside
+the box fades IBL intensity over blendDistance; inside the box its weight is one.
+Changing projection metadata does not itself change an explicitly captured cube.
+Its diffuse SH and prefiltered specular reflections affect all ordinary
 StandardMaterial objects in the scene; unlit materials are unaffected. Enable
 scene.environment.ibl and keep scene.sky present. iblIntensity controls strength.
 The probe is runtime GPU state, not serialized scene data: save a Script that
@@ -752,6 +763,16 @@ integer power of two from 1 through 2048 (128 by default); do not mutate size af
 construction. The renderer must match. A probe retains its captured appearance
 until explicitly rebaked, including while DayNightCycle changes the live sky.
 For transactional replacement, bake a new probe before applying it.
+
+For local capture, pass `{probeMode: 'localBox', position: [x, y, z]}` to the WebGL2
+constructor, or set `scene.environment.probeMode = 'localBox'` and
+`scene.environment.probePosition = [x, y, z]` for automatic capture. Both backend bake
+methods accept `{includeScene, position}`: `includeScene: true` explicitly includes
+proxies and `includeScene: false` always captures only sky, even in localBox mode.
+Automatic procedural-sky local probes refresh when proxy bounds, activity, material
+colors or probe position change. Explicit captures remain snapshots until rebaked.
+For an assigned HDRI, republish through `engine.syncSkyHdri` or explicitly rebake after
+scene changes. GPU resources and CPU proxy data are discarded when their owner ends.
 
 setEnvironmentProbe borrows the probe: replacing it, disabling IBL, clearing HDRI
 or switching scenes never disposes that caller-owned object. The author calls

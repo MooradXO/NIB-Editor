@@ -184,6 +184,10 @@ hierarchy order; Enter/Space activate once per press. The first connected gamepa
 left stick (threshold 0.5) to move focus and button 0 (normally A/Cross) to activate. Navigation is
 edge-triggered: release before the next step. Held controls on mount/reconnect do not activate a
 new scene. This UI mapping is fixed; configurable actions/remapping remain separate input work.
+A focused Dropdown keeps arrows for focus navigation. Enter/Space or gamepad button 0 selects its
+next option, wrapping after the last, and sends the same change events as a pointer choice; the
+press that first focuses it does not change the value. Keyboard users can also open the native
+list with Alt+Down or F4, or type an option's first letters.
 Button 1 (normally B/Circle) returns focus to the canvas, including games without an authored
 action scheme. Returning focus makes a bare canvas programmatically focusable without adding
 a browser Tab stop or replacing an existing tabindex. Keyboard or gamepad navigation reveals the selected control through nested
@@ -197,8 +201,12 @@ body. Foreign form fields and other focused controls keep their input. Pointer l
 document suspend UI navigation. Disabled/hidden elements are excluded from focus and activation.
 Window blur also suspends navigation while rendering continues. Focus return and visibility
 changes reset the gamepad snapshot, so held controls need a release before the next gesture.
-An input-owned pause or open Controls menu disables UI until resumed; the editor's separate
-Pause freezes simulation while leaving the game UI available for inspection and interaction.
+An input-owned pause or open Controls menu disables game UI until resumed. The editor's separate
+Pause freezes simulation and keeps game UI visible but read-only: buttons and inputs are disabled,
+and game UI navigation and activation remain blocked until editor Resume. If an input-owned pause
+is also active, use Resume game or close its open Controls menu to clear that pause. This does not
+resume the editor; use editor Resume to restore game UI interaction. Exported games have no
+editor Pause and follow their own input pause and Controls settings.
 With configured actions, canvas-focused arrows/Enter/Space belong to gameplay. Use Tab or the
 mapped UI-focus action to enter the menu; Escape returns to gameplay without held keys.
 An asynchronous action rejects repeated submissions until it settles, while keeping button focus.

@@ -606,6 +606,48 @@ enabled legacy IK or an active enabled Ragdoll as a conflict. This is a particle
 ground-height helper, without Rapier bodies, obstacle/self collisions, joint limits,
 impulses or an articulated-rig editor.
 
+### Articulated Rapier ragdolls
+
+`buildFromRig(binding)` describes an articulated rig without allocating physics.
+When the scene has a ready `Physics3DRapier` system, `activateRagdoll(velocity)`
+creates real capsule colliders, rigid bodies and impulse joints in that world.
+An explicit `{ physics }` option selects a particular system; it must be ready
+and belong to the same scene. Unsupported, unready or foreign adapters throw
+before replacing an active simulation. No proxy mode reports `rapierSynced`.
+Without a Rapier system, the standalone Verlet path remains available.
+
+```js
+const physics = scene.addSystem(new NIB.Physics3DRapier({ gravity: -9.8 }));
+await physics.ready(); // Player already does this for authored Rapier scenes.
+const fall = actor.getComponent(NIB.Ragdoll);
+fall.buildFromRig(actor.getComponent(NIB.RigBinding), { physics });
+fall.activateRagdoll([2, 0, 0]);
+```
+
+Capsules follow the captured world bone segments, including positive uniform
+ancestor scale. The world supplies gravity and contacts; Verlet groundLevel,
+groundSampler, iterations and maxStepDt do not drive Rapier. The scene's fixed
+physics step advances the bodies once and publishes both position and rotation
+to the skeleton. Calling `step()`/`lateUpdate()` does not step Rapier again.
+Hinges use the owner's captured world X axis and enforce minAngle/maxAngle
+relative to the captured pose. Other connections use spherical joints. The pinned
+Rapier JS API does not expose cone/twist angular limits: those descriptors map to
+unlimited spherical joints, reported by `joint.effectiveType` and
+`physicsDiagnostic`. Self collisions within one ragdoll are disabled; different
+ragdolls and ordinary scene bodies still collide. Ragdoll colliders are not
+`RigidBody3D` components and are not returned by its component-filtered raycast
+or onCollide callback API.
+
+`rapierSynced` is true only while real native resources are allocated. Disable,
+inactive ancestry or tree detachment removes those resources on the next physics
+step and holds the pose/writer lease. Re-enable in the same scene resumes from
+that pose and velocity. Deactivate, recovery, component removal, entity destruction
+and world disposal release the resources. Successful reactivation replaces the
+old allocation; failed allocation retains it. Deactivate before rebuilding the
+rig or changing its physics owner. Runtime handles are never serialized: persist
+the scalar Ragdoll component and a script that builds/activates the rig on Play.
+This adds neither an articulated-rig editor nor a stand-up animation.
+
 `tools/visual-regression/legacy-puppet.mjs` creates two visible procedural puppets,
 authors persisted controls, checks history/reopening, then exercises slope IK,
 fall/pause/recovery/removal/retry in Play, standalone HTML and a built Web Project.
