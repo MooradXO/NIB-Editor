@@ -12,6 +12,22 @@ full-runtime update/rollback path remain development artifacts. They are not
 included as a stable desktop installer in the browser-editor release. See
 [desktop development](docs/DESKTOP-DEVELOPMENT.md) for qualification and limits.
 
+## [1.2.1] - 2026-12-02
+
+### Added
+
+- **Modular lightweight runtime & export profiles**: split the export runtime into three attested minified profiles (`2d`, `3d`, and `full`) with automatic detection (`selectExportRuntimeProfile`) and explicit profile/module overrides (`runtimeProfile` / `modules`). Pure 2D exports exclude 3D rendering, WebGPU 3D pipelines, PostFX, Terrain/Foliage/Characters, and the 2.85 MB Rapier 3D WASM payload (~633 KB raw / ~192 KB gzip vs 5.64 MB raw / 1.83 MB gzip in 1.2.0). Added lightweight `Engine2D`, tree-shakeable `@mooradxo/nib/2d` subpath export (`sideEffects: false`), and `templates/starter-2d`.
+- **Multi-file ES module scripting**: project scripts now support standard ES module `import` and `export` declarations (default, named, namespace, re-export, and side-effect imports across nested script paths, plus `'nib'` / `'@mooradxo/nib'` imports), per-scene singleton module caching, library-only helper modules, exact user-line runtime error attribution, and transitive export preflight validation — while keeping classic single-class scripts 100% backward compatible.
+- **2D Pixel-Perfect rendering & fractional DPR support**: added `maxPixelRatio` configuration on WebGL2/WebGPU renderers, native DPR adoption in `Engine.applyQuality` when `scene.camera2d.pixelPerfect` is enabled, parity-safe integer physical-pixel projection (`computeCamera2DProjection`, `pixelPerfect`, `pixelSnap`, `integerScale`, `virtualWidth`, `virtualHeight`) eliminating sub-pixel shimmer on fractional DPR devices (e.g., Android 2.625), and matching `Renderer2D.screenToWorld` inversion.
+- **Custom fonts, pixel-crisp text & `BitmapFont2D`**: wired `fontAsset` embedding and automatic `FontFace.load()` re-rasterization into `Text2D` and `Text3DSDF`, added `pixelCrisp` nearest-filtered rasterization to `Text2D`, and introduced GPU-batched `BitmapFont` / `BitmapFont2D` supporting fixed-grid sheets and AngelCode BMFont (`.fnt` text / JSON) with Unicode/CJK code-point maps and kerning.
+- **CLDR pluralization**: upgraded `Localization.plural()` to use `Intl.PluralRules` (`zero`/`one`/`two`/`few`/`many`/`other`) with `pluralCategory()` helper and `LocalizedText` `count` support, covering Slavic 3-form locales (Russian, Ukrainian, Polish), Arabic, CJK, and English with zero external dependencies.
+- **Tilemap2D & 2D texture filtering**: upgraded `Tilemap2D._draw` to O(visible) inverse-affine frustum culling with `margin`, `spacing`, and `uvInset` atlas metrics, and exposed `Texture Filter` (`linear`/`nearest`) and `Mipmaps` controls on `Sprite` and `Tilemap2D`.
+- **Cross-browser verification**: added `npm run test:cross-browser` verifying real exported 2D HTML across Chromium desktop, Chromium Android mobile emulation (DPR 2.625), Firefox desktop, WebKit desktop (Safari engine), and WebKit iPhone mobile emulation (DPR 3.0).
+
+### Fixed
+
+- **Library bundle Rapier WASM decoupling**: removed accidental Vite inlining of Rapier 3D WASM base64 from `@mooradxo/nib` (`dist/nib.js`) via configurable `setRapierLoader` and clean external dynamic import.
+
 ## [1.2.0] - 2026-12-02
 
 ### Added

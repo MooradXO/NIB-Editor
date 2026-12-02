@@ -1,8 +1,8 @@
 # Compatibility and known limitations
 
-[Documentation](README.md) · Applies to **NIB 1.2.0** · Release review **2 December 2026**
+[Documentation](README.md) · Applies to **NIB 1.2.1** · Release review **2 December 2026**
 
-These guides describe the 1.2.0 browser release. Historical checks remain dated
+These guides describe the 1.2.1 browser release. Historical checks remain dated
 below; source qualification and desktop-only results are identified separately in
 [development coverage](#private-development-coverage). They do not imply universal hardware support.
 
@@ -27,13 +27,13 @@ Choose your own performance target and measure the actual game with the [Profile
 | Linux | Source build/tests in CI; a full Linux desktop editor session is not established by that evidence |
 | macOS | A shell launcher is supplied; a native macOS desktop acceptance run is not claimed |
 | Chrome and other Chromium browsers | Intended editor family; test the browser/version and GPU you plan to use |
-| Firefox / Safari | No general editor or export compatibility claim for this release; qualify a specific game separately |
-| Physical touch and gamepads | APIs and automated input emulation exist; physical device qualification remains game-specific |
+| Firefox / Safari (WebKit) | Automated 2D standalone export runtime smoke (`npm run test:cross-browser`) verified on Playwright Firefox 157 and WebKit 27 (desktop + iPhone DPR 3.0 mobile viewport); full editor sessions and physical iOS/macOS Safari hardware qualification remain game-specific |
+| Physical touch and gamepads | APIs, automated touch emulation (Android DPR 2.625 / iPhone DPR 3.0), and pixel-perfect integer scaling exist; physical handset/gamepad qualification remains game-specific |
 | Windows game package | Unsigned portable x64 Electron wrapper checked for 1.0.0; no installers, signing, ARM or auto-update service |
 
 The 1.0.0 release checked all 18 presets for startup on both rendering backends. That historical startup check is not a full
 playthrough of every game. Its detailed release checks also exercised the Signal Harbor campaign and exports.
-See the [changelog](../CHANGELOG.md) for 1.2.0 changes and limits. The public [latest release](https://github.com/MooradXO/NIB-Editor/releases/latest) identifies the version actually published.
+See the [changelog](../CHANGELOG.md) for 1.2.1 changes and limits. The public [latest release](https://github.com/MooradXO/NIB-Editor/releases/latest) identifies the version actually published.
 
 ## Current boundaries
 
@@ -65,7 +65,7 @@ it does not guarantee every hardware combination or user script.
 
 Reviewed **8 October 2026** for the six-stage quality campaign following the desktop
 implementation. These historical results describe tested source builds; desktop-only
-checks do not qualify a stable desktop installer. The 1.2.0 browser build includes
+checks do not qualify a stable desktop installer. The 1.2.1 browser build includes
 the accepted browser changes and keeps the unverified environments below explicit.
 
 | Environment or workflow | Evidence and remaining scope |

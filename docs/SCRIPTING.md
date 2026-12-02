@@ -67,6 +67,39 @@ class Spinner extends NIB.Script {
 the transform Inspector displays rotation in degrees. Change Speed to 0 to stop rotation.
 Stop Play restores the edit scene. No imports, npm packages or source-engine files are needed.
 
+## Multi-file ES modules (`import` / `export`)
+
+Projects with larger game logic can split code across multiple ES module scripts (including nested paths
+such as `core/state` or `systems/combat`) using standard `import` and `export` statements:
+
+```js
+// Scripts/core/math.js (library helper module — no NIB.Script class required)
+export const TILE_SIZE = 32;
+export function tileToWorld(gx, gy) {
+  return { x: gx * TILE_SIZE, y: gy * TILE_SIZE };
+}
+```
+
+```js
+// Scripts/behaviors/Hero.js
+import { Script } from '@mooradxo/nib';
+import { tileToWorld } from '../core/math.js';
+
+export default class Hero extends Script {
+  static params = { startX: 4, startY: 2 };
+  start() {
+    const pos = tileToWorld(this.startX, this.startY);
+    this.entity.setPosition(pos.x, pos.y, 0);
+  }
+}
+```
+
+Supported module forms include default, named, namespace (`import * as ns`), re-export (`export { ... } from`,
+`export * from`), and side-effect imports, as well as built-in `'nib'`, `'@mooradxo/nib'`, and `'@mooradxo/nib/2d'`
+imports. Each imported module evaluates once per scene (singleton cache), runtime errors keep exact user-code
+line numbers, and exports transitively bundle and validate every imported script module. Classic single-class
+scripts without `import`/`export` remain 100% supported.
+
 ## Parameters on each attachment
 
 The Inspector edits finite number, boolean and string defaults from `static params`.
