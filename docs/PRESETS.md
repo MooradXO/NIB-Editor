@@ -2,7 +2,7 @@
 
 [Documentation](README.md) · [Download NIB](https://github.com/MooradXO/NIB-Editor/releases/latest)
 
-NIB 1.2.0 includes **ten small games, six showcases and two empty templates**.
+NIB 1.2.1 includes **ten small games, six showcases and two empty templates**.
 Open **File → New Scene (Genres)…**, select the **menu name** below and confirm **Create**, then Play.
 Save existing work before replacing a scene. Screenshots show the real stable Editor in Play;
 these are included examples, not claims about every game you can make.
