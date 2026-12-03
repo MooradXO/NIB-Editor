@@ -3,9 +3,9 @@
   "images": [
     {
       "file": "arcade.webp",
-      "origin": "NIB 1.0.0 release acceptance; Windows / Edge 154.0.4258.48 / WebGL2; 1 October 2026",
-      "sha256": "5184d9df0e2e59ccdeb262ed32504110a7b576b504ab2de3b485bf3836f3b8ba",
-      "bytes": 94110,
+      "origin": "NIB 1.2.2 live gameplay showcase; Windows / Chromium / WebGL2; 3 December 2026",
+      "sha256": "816999f86730fbfa7bbe0dbdea7eb5a5c7b1cf089002feb982cfee69c74c2809",
+      "bytes": 41624,
       "modifications": "PNG to WebP encoding only; no scene retouching."
     },
     {
@@ -31,9 +31,9 @@
     },
     {
       "file": "dungeon.webp",
-      "origin": "NIB 1.0.0 release acceptance; Windows / Edge 154.0.4258.48 / WebGL2; 1 October 2026",
-      "sha256": "9d2493816a905896a909eea80956b5a35caef9f714468d01b2dfd06a447ef111",
-      "bytes": 104878,
+      "origin": "NIB 1.2.2 live gameplay showcase; Windows / Chromium / WebGL2; 3 December 2026",
+      "sha256": "ded6b3436787e2d1a4d79e1d2f7710faf4a6ea85a1c4dfb76f0f1580558d256b",
+      "bytes": 63674,
       "modifications": "PNG to WebP encoding only; no scene retouching."
     },
     {
@@ -52,9 +52,9 @@
     },
     {
       "file": "fps.webp",
-      "origin": "NIB 1.0.0 release acceptance; Windows / Edge 154.0.4258.48 / WebGL2; 1 October 2026",
-      "sha256": "e5513f0f3eccd87b37cdd3d60a41b848188a6f3a66d3446e489238beb6cc86d0",
-      "bytes": 119166,
+      "origin": "NIB 1.2.2 live gameplay showcase; Windows / Chromium / WebGL2; 3 December 2026",
+      "sha256": "be368967fb0275d7e07a2048758a08c1b38f02757a85a7b7aa9e2ed6cd9463e0",
+      "bytes": 63450,
       "modifications": "PNG to WebP encoding only; no scene retouching."
     },
     {
@@ -101,9 +101,9 @@
     },
     {
       "file": "racing.webp",
-      "origin": "NIB 1.0.0 release acceptance; Windows / Edge 154.0.4258.48 / WebGL2; 1 October 2026",
-      "sha256": "7383ac17f2b4e57901251e91d7424e13cf4230dc8c464e5b6e7acfb6b1a84c72",
-      "bytes": 148310,
+      "origin": "NIB 1.2.2 live gameplay showcase; Windows / Chromium / WebGL2; 3 December 2026",
+      "sha256": "f56a7cd06840d9d1844a27fddfc35ac318f04358f011b06e8a925a0063e15603",
+      "bytes": 171278,
       "modifications": "PNG to WebP encoding only; no scene retouching."
     },
     {
@@ -143,9 +143,9 @@
     },
     {
       "file": "signalHarbor.webp",
-      "origin": "NIB 1.0.0 release acceptance; Windows / Edge 154.0.4258.48 / WebGL2; 1 October 2026",
-      "sha256": "ed34e267338fbc5c0f5086bf50b81e909af2ffaa01aec30d8210d1e6e6a0dfd9",
-      "bytes": 105354,
+      "origin": "NIB 1.2.2 live gameplay showcase; Windows / Chromium / WebGL2; 3 December 2026",
+      "sha256": "e57213affe54a0781a59ae2bd9c328b4a832681dd9b117001ec793e3223571ac",
+      "bytes": 46602,
       "modifications": "PNG to WebP encoding only; no scene retouching."
     }
   ]
