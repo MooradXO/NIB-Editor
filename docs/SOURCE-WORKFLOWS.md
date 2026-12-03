@@ -39,13 +39,13 @@ npm run build
 npm pack
 ```
 
-`npm pack` prints the created filename, currently `mooradxo-nib-1.2.1.tgz`. Create a new empty directory outside the
+`npm pack` prints the created filename, currently `mooradxo-nib-1.2.2.tgz`. Create a new empty directory outside the
 repository, copy one template directory into it, and copy the printed `mooradxo-nib-*.tgz` file beside `package.json`.
 
 Inside the clean directory, use the actual tarball filename:
 
 ```bash
-npm pkg set "dependencies.@mooradxo/nib=file:./mooradxo-nib-1.2.1.tgz"
+npm pkg set "dependencies.@mooradxo/nib=file:./mooradxo-nib-1.2.2.tgz"
 npm install
 npm run build
 npm run dev

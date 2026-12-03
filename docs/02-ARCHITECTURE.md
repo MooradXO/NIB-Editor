@@ -172,7 +172,7 @@ administration endpoint and does not bypass editor ownership.
 - No literal Cyrillic or Russian locale declarations in the English-only public tree.
 - No unclassified examples, oversized files, generated outputs, or symlinks.
 - Exported projects resolve assets inside their own artifact.
-- Documentation counts remain synchronized with 368 headless tests and 66 MCP tools.
+- Documentation counts remain synchronized with 374 headless tests and 66 MCP tools.
 
 The internal WebGPU geometry cache owns geometry-id entries, CPU revision snapshots, and complete
 vertex/index buffer bundles. Its restricted host supplies the existing guarded allocation, commit,

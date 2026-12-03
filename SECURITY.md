@@ -2,7 +2,7 @@
 
 ## Supported versions
 
-Security fixes target the latest stable release in the `1.2.x` line, currently **1.2.1**.
+Security fixes target the latest stable release in the `1.2.x` line, currently **1.2.2**.
 Older release candidates are superseded; upgrade to the stable release. No long-term support period is promised. Downloads and private vulnerability reporting are
 available at https://github.com/MooradXO/NIB-Editor.
 

@@ -1,19 +1,19 @@
 # NIB documentation
 
-**NIB 1.2.1 · Stable release** · [Published downloads](https://github.com/MooradXO/NIB-Editor/releases/latest) · [Home](../README.md) · [Ask a question](https://github.com/MooradXO/NIB-Editor/discussions)
+**NIB 1.2.2 · Stable release** · [Published downloads](https://github.com/MooradXO/NIB-Editor/releases/latest) · [Home](../README.md) · [Ask a question](https://github.com/MooradXO/NIB-Editor/discussions)
 
-These guides accompany the 1.2.1 browser-editor build.
+These guides accompany the 1.2.2 browser-editor build.
 
 ## Development and release channels
 
 | Channel | Identity and documentation scope |
 | --- | --- |
-| Browser editor 1.2.1 | The compiled ZIP and matching guides distributed through [NIB-Editor](https://github.com/MooradXO/NIB-Editor/releases/tag/v1.2.1). See the [1.2.1 changelog](../CHANGELOG.md#121---2026-12-02). |
+| Browser editor 1.2.2 | The compiled ZIP and matching guides distributed through [NIB-Editor](https://github.com/MooradXO/NIB-Editor/releases/tag/v1.2.2). See the [1.2.2 changelog](../CHANGELOG.md#122---2026-12-03). |
 | Private main | The accepted source commit and CI identify the source build. Source/package instructions do not imply a public SDK. |
 | Local desktop development | [NIB Desktop Development](DESKTOP-DEVELOPMENT.md), Windows x64, separate profile and signed development artifacts; no stable desktop installer is included in the browser ZIP. |
 
 Record the source commit and artifact SHA-256 when qualifying a build. Building a
-publication candidate does not upload it or change GitHub Latest. Historical 1.2.0, 1.1.0
+publication candidate does not upload it or change GitHub Latest. Historical 1.2.1, 1.2.0, 1.1.0
 and 1.0.1 downloads retain their original bytes. Measured coverage and remaining limits
 are listed in [Compatibility](COMPATIBILITY.md#private-development-coverage).
 
@@ -51,7 +51,7 @@ These guides describe the downloadable Editor. No source checkout or public npm 
 | Learn from a complete campaign | [Signal Harbor](19-CAMPAIGN.md) |
 | Adapt an arcade game | [Emberwatch](24-EMBERWATCH.md) |
 | Package a Windows game | [Windows export](23-NATIVE-WINDOWS.md) |
-| Connect an AI authoring client | [MCP setup](05-MCP-AI.md) and [all 62 MCP tools](../mcp/README.md) |
+| Connect an AI authoring client | [MCP setup](05-MCP-AI.md) and [all 66 MCP tools](../mcp/README.md) |
 
 ## Shipping and support
 

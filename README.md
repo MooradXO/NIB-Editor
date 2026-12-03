@@ -2,17 +2,17 @@
 
 <p align="center"><strong>A visual editor for 2D and 3D browser games.</strong><br>Create levels, write gameplay, animate characters, add sound and publish your game.</p>
 
-<p align="center"><a href="https://github.com/MooradXO/NIB-Editor/releases/latest"><strong>Download 1.2.1</strong></a> · <a href="GETTING_STARTED.md">Get started</a> · <a href="docs/README.md">Documentation</a> · <a href="docs/PRESETS.md">Preset gallery</a> · <a href="https://github.com/MooradXO/NIB-Editor/discussions">Questions</a></p>
+<p align="center"><a href="https://github.com/MooradXO/NIB-Editor/releases/latest"><strong>Download 1.2.2</strong></a> · <a href="GETTING_STARTED.md">Get started</a> · <a href="docs/README.md">Documentation</a> · <a href="docs/PRESETS.md">Preset gallery</a> · <a href="https://github.com/MooradXO/NIB-Editor/discussions">Questions</a></p>
 
 ![NIB Editor running Port Azure, one of the included games](docs/media/racing.webp)
 
-**NIB 1.2.1 is stable.** Free personal and commercial game development under the [NIB license](LICENSE),
+**NIB 1.2.2 is stable.** Free personal and commercial game development under the [NIB license](LICENSE),
 with no mandatory subscription or royalties. Created and owned by **Murad Mammadov**, CEO of **ProjectAI**, Azerbaijan.
 
 ## Download and launch
 
 1. Install [Node.js 24 LTS](https://nodejs.org/en/download), with **Add to PATH** enabled. Minimum: Node 22.12.
-2. Download **[NIB-1.2.1.zip](https://github.com/MooradXO/NIB-Editor/releases/download/v1.2.1/NIB-1.2.1.zip)** and extract the whole archive into a writable folder.
+2. Download **[NIB-1.2.2.zip](https://github.com/MooradXO/NIB-Editor/releases/download/v1.2.2/NIB-1.2.2.zip)** and extract the whole archive into a writable folder.
 3. On Windows double-click **start.bat**. On macOS/Linux run **sh start.sh**; see [platform qualification](docs/COMPATIBILITY.md).
 4. Keep the terminal open and visit **[localhost:8670/editor/](http://localhost:8670/editor/)** in a desktop Chromium browser.
 
@@ -41,7 +41,7 @@ Open **File → New Scene (Genres)** to choose one. **[Explore all 16 games and 
 | Characters | GLB models, rigs/weights, clips, animation state graphs, explicit retargeting and two-bone IK |
 | Physics and sound | Built-in simulation, bundled Rapier, spatial audio, music, mixer buses and ambient zones |
 | Projects and delivery | Folder projects, backups/recovery, multi-level HTML/ZIP export and optional Windows x64 packaging |
-| Optional AI authoring | A local MCP server with **62 MCP tools**; no AI account is required to use the editor |
+| Optional AI authoring | A local MCP server with **66 MCP tools**; no AI account is required to use the editor |
 
 See the [complete capabilities and limits](docs/13-CAPABILITIES.md) and [tested environments](docs/COMPATIBILITY.md).
 Presets are starting points for your own game. Multiplayer/cloud services and mobile/store packaging are outside this release.
