@@ -12,6 +12,21 @@ full-runtime update/rollback path remain development artifacts. They are not
 included as a stable desktop installer in the browser-editor release. See
 [desktop development](docs/DESKTOP-DEVELOPMENT.md) for qualification and limits.
 
+## [1.2.2] - 2026-12-03
+
+### Added
+
+- **2D SDK Starter Packager (`npm run pack:sdk-starter`)**: builds a verified `NIB-<ver>-2D-SDK-Starter.zip` + `.sha256` pairing the compiled `@mooradxo/nib` tarball (`dist/` + `.d.ts` + licenses only, zero source/editor files) with `templates/starter-2d` and `jsconfig.json`.
+- **External IDE Live-Reload & Live Play Script Inspector**: extended `editorProjectHotReload` to watch nested ES module paths (`Scripts/sub/mod.js`), added `Auto-Reload Play` debounced restart on disk save and `Sync VS Code Types` (`editorIdeSync.js` writing `nib.d.ts` and non-destructive `jsconfig.json`), upgraded `ConsolePanel` to auto-parse clickable `script.js:line` stack traces, and enabled live Play script field inspection & tweaking directly on running instances in `inspectorScript.js`.
+- **Visual `Tilemap2D` Brush & Visual `GameUI` Designer**: added viewport `TilemapBrushTool` (`paint`, `erase`, `fill`, `pick`, brush size, 4-bit Auto-Tile, atomic Undo/Redo) and `UIDesignerTool` (click-select, drag, 8-handle resize with pivot preservation, grid snap, anchor presets, and responsive screen preview frames for Desktop 16:9, Mobile 9:16, Mobile 16:9, and Tablet 4:3).
+- **Desktop Update Bundle Verifier & Mobile Runtime Hardening**: added `tools/desktop/verify-update-bundle.mjs` (`npm run check:desktop-update`) for Ed25519 full-update bundle qualification; added iOS Safari `touchstart`/`touchend` + 1-sample silent buffer `AudioManager` unlock, mobile `viewport-fit=cover` + `100dvh` + `overscroll-behavior: none` + `safe-area-inset-*` export hardening, and safe-area-aware responsive touch control placement in `InputOverlay`.
+- **KTX2 Compressed GPU Textures (WebGL2 & WebGPU)**: added zero-dependency `KTX2Loader` (`parseKTX2`, `buildKTX2`, `queryCompressedTextureSupport`, `registerKTX2Transcoder`, `loadKTX2Texture`) and `Texture.setCompressedData()` supporting multi-mip BC1/BC3/BC7/ETC2/ASTC uploads across `WebGL2Device`, `WebGPUDevice`, and `WebGPUResourceLedger`, with safe RGBA8 fallback.
+- **Background Level Preload & Progress Streaming**: added `levels.preload(id, { onProgress })`, `levels.isPreloaded(id)`, `levels.clearPreload(id?)`, and `levels.onProgress(listener)` to `LevelSession` (instant swap on `goto()` without rebuilding, full cancellation/disposal safety) and polished `levelLoadingUI`.
+
+### Fixed
+
+- **Documentation Accuracy**: updated outdated v1.1.0 capability limitations in `docs/COMPATIBILITY.md` and synchronized the MCP tool count in `tools/release/docs-README.md`.
+
 ## [1.2.1] - 2026-12-02
 
 ### Added

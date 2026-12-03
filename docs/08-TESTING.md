@@ -918,7 +918,7 @@ cleanup. Browser acceptance samples independent color/shadow pixels in WebGL2/We
 imported morph/skin/cubic models through save/reopen and both exports.
 
 NIB uses layered checks because no single environment can prove editor UI, browser security, GPU
-behavior, exports, and package cleanliness at once. The categorized suite contains 368 headless tests and the MCP
+behavior, exports, and package cleanliness at once. The categorized suite contains 374 headless tests and the MCP
 server exposes 66 MCP tools; both counts are checked against the public documentation.
 
 ## Standard local gate

@@ -1,8 +1,8 @@
 # Compatibility and known limitations
 
-[Documentation](README.md) · Applies to **NIB 1.2.1** · Release review **2 December 2026**
+[Documentation](README.md) · Applies to **NIB 1.2.2** · Release review **3 December 2026**
 
-These guides describe the 1.2.1 browser release. Historical checks remain dated
+These guides describe the 1.2.2 browser release. Historical checks remain dated
 below; source qualification and desktop-only results are identified separately in
 [development coverage](#private-development-coverage). They do not imply universal hardware support.
 
@@ -33,16 +33,16 @@ Choose your own performance target and measure the actual game with the [Profile
 
 The 1.0.0 release checked all 18 presets for startup on both rendering backends. That historical startup check is not a full
 playthrough of every game. Its detailed release checks also exercised the Signal Harbor campaign and exports.
-See the [changelog](../CHANGELOG.md) for 1.2.1 changes and limits. The public [latest release](https://github.com/MooradXO/NIB-Editor/releases/latest) identifies the version actually published.
+See the [changelog](../CHANGELOG.md) for 1.2.2 changes and limits. The public [latest release](https://github.com/MooradXO/NIB-Editor/releases/latest) identifies the version actually published.
 
 ## Current boundaries
 
 - No built-in multiplayer, accounts, cloud saves, payments or mobile/console/store packaging.
-- Navigation is a planar grid, not a polygon navmesh or stacked-floor crowd system.
-- No point-light shadows, cascaded sun shadows, independent-object motion blur, automatic anatomical retargeting or full-body IK. Camera-only motion blur has a documented perspective/depth-writing subset.
-- GLB/glTF import accepts a documented subset; Draco compression and raw Unity prefabs/shaders are not supported.
-- Game UI has panels, text, buttons, images, single-line inputs and scroll containers; no rich text or world-space UI.
-- WebGPU does not promise higher speed or pixel-identical output on every GPU. Check actual backend/fallback diagnostics.
+- 3D multi-level `NavMesh` + `OffMeshLink` and 2D grid navigation are included, but dynamic runtime obstacle carving and crowd avoidance agents are not built in.
+- Cascaded Shadow Maps (CSM), multi-shadow `SpotLight` atlases, and per-object Motion Blur are included; point-light cube shadows, cone/twist ragdoll limits, and full-body IK are not supported.
+- GLB/glTF import supports automatic `.gltf` + `.bin` packing and `EXT_meshopt_compression` / `KHR_draco_mesh_compression` decoding; raw Unity prefabs/shaders are not supported.
+- Game UI includes panels, 9-Slice, text, Rich Text (`<b>`/`<i>`/`<color>`), buttons, images, single-line inputs, scroll containers, `ProgressBar`/`Slider`/`Toggle`, custom `.ttf`/`.woff2` fonts, `BitmapFont2D`, and World-Space 3D `UICanvas`; complex multi-line IME rich-text editing is outside scope.
+- WebGPU does not promise higher speed or pixel-identical output on every GPU (Box-Parallax `EnvironmentProbe` projection currently runs on WebGL2). Check actual backend/fallback diagnostics.
 - Browser save data belongs to an origin and profile. Project backups and in-game checkpoints are separate.
 
 See [capabilities](13-CAPABILITIES.md), [model import](15-MODELS.md), [effects](09-EFFECTS.md) and
@@ -65,7 +65,7 @@ it does not guarantee every hardware combination or user script.
 
 Reviewed **8 October 2026** for the six-stage quality campaign following the desktop
 implementation. These historical results describe tested source builds; desktop-only
-checks do not qualify a stable desktop installer. The 1.2.1 browser build includes
+checks do not qualify a stable desktop installer. The 1.2.2 browser build includes
 the accepted browser changes and keeps the unverified environments below explicit.
 
 | Environment or workflow | Evidence and remaining scope |
