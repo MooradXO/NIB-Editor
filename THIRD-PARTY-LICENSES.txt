@@ -24,6 +24,33 @@ License: MIT
 Copyright: Copyright (c) 2016-2026 Arseny Kapoulkine
 Complete bundled license: licenses/MIT-meshoptimizer.txt
 
+Acorn 8.18.0
+Purpose: JavaScript parsing for authored script class discovery in the editor and game runtime.
+Source: https://github.com/acornjs/acorn
+Complete license (also embedded in standalone game exports):
+
+MIT License
+
+Copyright (C) 2012-2022 by various contributors (see AUTHORS)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
 React 18 or newer
 Purpose: Optional peer dependency for the React adapter and React starter.
 Source: https://github.com/facebook/react
@@ -42,33 +69,58 @@ License: MIT
 DEVELOPMENT AND BUILD DEPENDENCIES
 ----------------------------------
 
-Playwright 1.64.0
+Playwright
 Purpose: Development-only browser correctness smoke; not part of the runtime package.
 Source: https://github.com/microsoft/playwright
 License: Apache-2.0
 
-sharp 0.35.5
+sharp
 Source: https://github.com/lovell/sharp
 License: Apache-2.0
 
-Svelte 5.57.2
+Svelte
 Source: https://github.com/sveltejs/svelte
 License: MIT
 
-TypeScript 6.0.3
+TypeScript
 Source: https://github.com/microsoft/TypeScript
 License: Apache-2.0
 
-Vite 8.3.4 (root build tools); Vite 8.0.16 (portable exports and starters)
+Vite
 Source: https://github.com/vitejs/vite
 License: MIT
 
-Vue 3.5.43
+Vue
 Source: https://github.com/vuejs/core
 License: MIT
 
-The React starter also declares react, react-dom, and @vitejs/plugin-react. Their exact versions
-and licenses are resolved when the starter is installed.
+The React starter also declares react, react-dom, and @vitejs/plugin-react.
+Starter framework and plugin licenses are recorded in their own lock graphs.
+
+The table below describes this source checkout, not the historical published Editor.
+Root versions come from package-lock.json; starter versions come from each starter lock.
+Portable Web Project versions come from the lock emitted by editor/export/projectDependencies.js.
+Optional peer version ranges above are compatibility ranges, not these resolved versions.
+
+Package | Locked version | Lock graph
+playwright | 1.64.1 | package-lock.json
+sharp | 0.35.5 | package-lock.json
+svelte | 5.57.3 | package-lock.json
+typescript | 6.0.3 | package-lock.json
+vite | 8.3.5 | package-lock.json
+vue | 3.5.44 | package-lock.json
+vite | 8.1.6 | templates/vanilla/package-lock.json
+@vitejs/plugin-react | 6.1.2 | templates/vite-react/package-lock.json
+react | 19.3.1 | templates/vite-react/package-lock.json
+react-dom | 19.3.1 | templates/vite-react/package-lock.json
+vite | 8.1.6 | templates/vite-react/package-lock.json
+@vitejs/plugin-vue | 6.0.10 | templates/vite-vue/package-lock.json
+vite | 8.1.6 | templates/vite-vue/package-lock.json
+vue | 3.5.43 | templates/vite-vue/package-lock.json
+@sveltejs/vite-plugin-svelte | 7.3.1 | templates/vite-svelte/package-lock.json
+svelte | 5.56.5 | templates/vite-svelte/package-lock.json
+vite | 8.1.6 | templates/vite-svelte/package-lock.json
+vite | 8.1.6 | portable Web Project package-lock.json
 
 ASSETS
 ------
@@ -163,23 +215,23 @@ Per-asset metadata API: https://api.polyhaven.com/files/{asset-id}
 License: Creative Commons CC0 1.0 Universal
 License statement: https://polyhaven.com/license
 Retrieved and verified against the official metadata API: 2026-08-21
-Modifications: none; the official 1K JPG bytes are redistributed unchanged.
+Modifications: official 1K JPG maps encoded into multi-mip KTX 2.0 (BC1 + ZLIB) GPU-compressed textures.
 
-examples/presets/assets/polyhaven/pbr/forrest_ground_01/forrest_ground_01_diff_1k.jpg | 833,711 bytes | SHA-256 3dd6875cb3908e022a3c45ebbffa5e84c670ff2691fbbb6dc9ea4bff88523800
-examples/presets/assets/polyhaven/pbr/forrest_ground_01/forrest_ground_01_nor_gl_1k.jpg | 1,428,763 bytes | SHA-256 32528a7cdee962cc0b248ee4023a74d0df175737ea90e1eb425122351e0bdab4
-examples/presets/assets/polyhaven/pbr/forrest_ground_01/forrest_ground_01_rough_1k.jpg | 257,165 bytes | SHA-256 30d8b56a03d7b12da16f58011b675662a40e58e1cdc768119a5f03968140058c
-examples/presets/assets/polyhaven/pbr/aerial_grass_rock/aerial_grass_rock_diff_1k.jpg | 666,655 bytes | SHA-256 57b8041bfe0d0f01430e4dbaad45e7ddddf0a9fc97317f90dbc51f7b0d9e1b5d
-examples/presets/assets/polyhaven/pbr/aerial_grass_rock/aerial_grass_rock_nor_gl_1k.jpg | 904,956 bytes | SHA-256 1aa3e23bff453f152e089b9f83aa36b4901651e019f7e2ca01d5331a9bbbda78
-examples/presets/assets/polyhaven/pbr/aerial_grass_rock/aerial_grass_rock_rough_1k.jpg | 362,214 bytes | SHA-256 b9f3f76aba74007f708333c0dbe73c52eb83ea0c4187a13e2e994f888a25114a
-examples/presets/assets/polyhaven/pbr/aerial_beach_01/aerial_beach_01_diff_1k.jpg | 115,382 bytes | SHA-256 5b849983d08fda1c6d28b95b55851c2227697598721b25ff2b85e57cf8b04fc4
-examples/presets/assets/polyhaven/pbr/aerial_beach_01/aerial_beach_01_nor_gl_1k.jpg | 262,878 bytes | SHA-256 0133712fbe5de7389948150a6900a687707b93df4e6652b531b6e317b49737b3
-examples/presets/assets/polyhaven/pbr/aerial_beach_01/aerial_beach_01_rough_1k.jpg | 155,774 bytes | SHA-256 1c5ed28fc47821fea601da5f8793462fc1aebe009ea72c272b9c32ce5eb27ccf
-examples/presets/assets/polyhaven/pbr/rocky_terrain_02/rocky_terrain_02_diff_1k.jpg | 843,188 bytes | SHA-256 d570c10b1d5302f4fde9e0e94f4cbab0d5e112fc3fe2b3b91c38a98bd3ddaf4b
-examples/presets/assets/polyhaven/pbr/rocky_terrain_02/rocky_terrain_02_nor_gl_1k.jpg | 993,692 bytes | SHA-256 f4f9d9671c660f4e509e96d5da3091887dfd557e1353e313fa2d1dc789499ffd
-examples/presets/assets/polyhaven/pbr/rocky_terrain_02/rocky_terrain_02_rough_1k.jpg | 437,094 bytes | SHA-256 8652ee05de206888eb77f84df7c8080f6ffef27afadb7917127726570b66c45d
-examples/presets/assets/polyhaven/pbr/snow_field_aerial/snow_field_aerial_col_1k.jpg | 754,873 bytes | SHA-256 902e1fef8f1bcc2f158fbb118239e29159978fd7b8e241d2d0f404b8dbecf718
-examples/presets/assets/polyhaven/pbr/snow_field_aerial/snow_field_aerial_nor_gl_1k.jpg | 640,692 bytes | SHA-256 2037817e0166673e68039c4dd2c56fa014d6999e1d6d492e2e3e7e3cfec3862b
-examples/presets/assets/polyhaven/pbr/snow_field_aerial/snow_field_aerial_rough_1k.jpg | 497,955 bytes | SHA-256 f791ddb130aa9342afd91e4b988382674e58b180e403f25a34cf67c1fa78ee92
+examples/presets/assets/polyhaven/pbr/forrest_ground_01/forrest_ground_01_diff_1k.ktx2 | 644,941 bytes | SHA-256 e990337d97825c5fe2dcaf1e4704fa94b84063f1d391cc8d0229a6e64a835f5b
+examples/presets/assets/polyhaven/pbr/forrest_ground_01/forrest_ground_01_nor_gl_1k.ktx2 | 651,832 bytes | SHA-256 a848b31f4944d09eca96bc5e2dd0f35c591cae31739837f230114bfe52d13eb8
+examples/presets/assets/polyhaven/pbr/forrest_ground_01/forrest_ground_01_rough_1k.ktx2 | 378,467 bytes | SHA-256 231cbb3064ee48c48d65e4f656e89aa7fd08c0e51dc1d0802b651ff7fb914862
+examples/presets/assets/polyhaven/pbr/aerial_grass_rock/aerial_grass_rock_diff_1k.ktx2 | 602,415 bytes | SHA-256 eaa04d7d770ff38388e83dd39ad69cd5992d742ddc102b0bbdd6297377837616
+examples/presets/assets/polyhaven/pbr/aerial_grass_rock/aerial_grass_rock_nor_gl_1k.ktx2 | 609,665 bytes | SHA-256 479e9000170a1b0573fc3efe2391d5a331232fa415da508f5ae3d314f7d0c5ac
+examples/presets/assets/polyhaven/pbr/aerial_grass_rock/aerial_grass_rock_rough_1k.ktx2 | 461,900 bytes | SHA-256 36670255bf49937bbed411ad3eb53caec947e76669b9dcaf0e8ef9ff398eb10e
+examples/presets/assets/polyhaven/pbr/aerial_beach_01/aerial_beach_01_diff_1k.ktx2 | 406,868 bytes | SHA-256 52ba6bd6e1c0f699829b57dbbbe419af95a810ee9043c3a0773f6923d6e8563c
+examples/presets/assets/polyhaven/pbr/aerial_beach_01/aerial_beach_01_nor_gl_1k.ktx2 | 542,904 bytes | SHA-256 17e70f8f497eb1329e1a432f318fa484d999a230ab50867ededa0a85a5eb32f6
+examples/presets/assets/polyhaven/pbr/aerial_beach_01/aerial_beach_01_rough_1k.ktx2 | 382,054 bytes | SHA-256 adad728b2eee3befb1ceccd7426bd8a89e7d9c0d1653360d55be846f43bc2527
+examples/presets/assets/polyhaven/pbr/rocky_terrain_02/rocky_terrain_02_diff_1k.ktx2 | 548,647 bytes | SHA-256 b8cd75da688993497ace106cc89bf8fa45110dbc8c764f678476f7e47c1e3dc2
+examples/presets/assets/polyhaven/pbr/rocky_terrain_02/rocky_terrain_02_nor_gl_1k.ktx2 | 583,231 bytes | SHA-256 d98b018df6e927836965a7184b325f2c2d7b4d525f1c959040c09ae3797c4e8a
+examples/presets/assets/polyhaven/pbr/rocky_terrain_02/rocky_terrain_02_rough_1k.ktx2 | 339,362 bytes | SHA-256 8490745579d81f249235efa213a133efd567d8d75d49ceb9d9fcf38e2276ed02
+examples/presets/assets/polyhaven/pbr/snow_field_aerial/snow_field_aerial_col_1k.ktx2 | 607,502 bytes | SHA-256 8d1b1fc3601adce24d767234cf77702b8102519069a9cea5503256c43bf2119c
+examples/presets/assets/polyhaven/pbr/snow_field_aerial/snow_field_aerial_nor_gl_1k.ktx2 | 532,442 bytes | SHA-256 62fb7f9f2f5d5cf7cfb9c5f1de736ba5091929ca69c27dae4e77b91e0ae30ab1
+examples/presets/assets/polyhaven/pbr/snow_field_aerial/snow_field_aerial_rough_1k.ktx2 | 496,214 bytes | SHA-256 60eb6a16f9d91eda46f63c277174994127f196ab3832c2e799677f8931185f06
 
 Poly Haven release-preset models
 Sources: https://polyhaven.com/a/rock_07, https://polyhaven.com/a/boulder_01,
@@ -263,3 +315,34 @@ examples/presets/assets/emberwatch/warden-idle.png | 11800 bytes | SHA-256 541e2
 examples/presets/assets/emberwatch/warden.png | 537478 bytes | SHA-256 989424f2538cfbe2ecfa6f010d0be8e763bb169ee615904ca5acfa4a136ef697
 examples/presets/assets/emberwatch/warrior-idle.png | 11370 bytes | SHA-256 faf9537673b278e74546679f95752d5d3b9e0e91fe89eb2dca385fb60f725cf2
 examples/presets/assets/emberwatch/warrior.png | 445995 bytes | SHA-256 84c42530d876895d8e8b1d906e89172097490620ec8f58e2bf42221cb04f25c1
+
+Port Azure Racing Preset Assets (Poly Haven, Kenney, GGBotNet)
+- Poly Haven 2K HDRI, 1K PBR Texture Sets, and 1K 3D Models:
+  Source: https://polyhaven.com/ (kloofendal_38d_partly_cloudy_puresky, asphalt_track, coast_land_rocks_01, rock_07, boulder_01, shrub_01, ocean_buoy, shrub_03, street_lamp_02)
+  Author: Poly Haven contributors (Greg Zaal, Rob Tuytel, Rico Cilliers, Amal Kumar, Dimitrios Savva, Dario Barresi, et al.)
+  License: CC0 1.0 Universal (https://polyhaven.com/license)
+  Modifications: 2K HDRI and normal maps redistributed unchanged; asphalt and cliff diffuse JPG maps recompressed; 1K glTF models repacked into standalone GLB v2 binaries with embedded textures.
+- Kenney Fonts (KenVector Future):
+  Source: https://opengameart.org/content/kenney-fonts
+  Author: Kenney Vleugels (https://kenney.nl)
+  License: CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/)
+  Modifications: kenvector_future.ttf extracted unchanged from the official Kenney Fonts archive.
+- Car Sound Effects Pack (Low Quality):
+  Source: https://opengameart.org/content/car-sound-effects-pack-low-quality
+  Author: GGBotNet
+  License: CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/)
+  Modifications: Selected OGG clips redistributed unchanged with lowercase filenames.
+Distributable files, byte lengths, and SHA-256 digests:
+examples/presets/assets/polyhaven/racing/audio/car_acceleration.ogg | 24361 bytes | SHA-256 a167d3fe7d1fbdbe23ec85ad2cb3dddf6dfdb3f8dadc619bbeb46ae7535f5db9
+examples/presets/assets/polyhaven/racing/audio/car_engine_loop.ogg | 23774 bytes | SHA-256 d0f8b89066792ccf23895f6d5bbc7fb1a0363691324b72c921099e57828fec96
+examples/presets/assets/polyhaven/racing/audio/car_horn.ogg | 7480 bytes | SHA-256 01e3ba71c7f786bd1cbed34380a67044f5d07a1866ebcf58f9d08b0cf5bcd3e2
+examples/presets/assets/polyhaven/racing/audio/car_parking_brake.ogg | 7410 bytes | SHA-256 86941b6791f641ef007ca14de508451cd9f034f047e493b5ce41fc67cbfb3740
+examples/presets/assets/polyhaven/racing/fonts/kenvector_future.ttf | 34136 bytes | SHA-256 3d1e9a99f3c6c190d20fa9fd2920fa4eb764884874a67247cbfcdd00bdba499e
+examples/presets/assets/polyhaven/racing/kloofendal_38d_partly_cloudy_puresky_2k.hdr | 5294817 bytes | SHA-256 a24bde75b46707fb51770626fad7dbd6986eb80754e4b05bc76739d4f3122cd7
+examples/presets/assets/polyhaven/racing/models/ocean_buoy.glb | 3025940 bytes | SHA-256 b6bc0bac53fa8e9784949ab6118de0ee8e572727e2b45c7b42173c8e42cd216a
+examples/presets/assets/polyhaven/racing/models/shrub_03.glb | 1625884 bytes | SHA-256 d827c3d2fd31132908662e3a12c7442aaaae71af594fcdacdf734147911ad517
+examples/presets/assets/polyhaven/racing/models/street_lamp_02.glb | 2171552 bytes | SHA-256 6331dcd5bc6bf0c999d5444afb630f06b8b2d626c5ab4324b205d65bc6cc2429
+examples/presets/assets/polyhaven/racing/textures/asphalt_track_diff_1k.jpg | 518742 bytes | SHA-256 7b492d7c03130fb1a3bda50dcff4f03c5fbe357ad4f01e80942b53ef23d363f3
+examples/presets/assets/polyhaven/racing/textures/asphalt_track_nor_gl_1k.jpg | 832851 bytes | SHA-256 18caf02427a7cd9cd577ceae5aa9daa7bb3ffba60598e2df8aaf75d1925a8a94
+examples/presets/assets/polyhaven/racing/textures/coast_land_rocks_01_diff_1k.jpg | 459067 bytes | SHA-256 86e705eb0fe5d7cc76867869f5bed55a2c411c5ff5b96b9f9955cf8127bf52c1
+examples/presets/assets/polyhaven/racing/textures/coast_land_rocks_01_nor_gl_1k.jpg | 1258018 bytes | SHA-256 09a222280ae75fc1899f1403cc067d27df34d898fc9144633f281051e02165bf

@@ -10,7 +10,7 @@ rollback recreates the child; it never selects a different object by the same na
 
 The Model Context Protocol (MCP) server lets a compatible local client control the NIB editor.
 It can **build scenes, write scripts, create VFX, run play tests with error reports, and inspect
-screenshots** directly in the open browser editor. The current server exposes **66 tools**; the
+screenshots** directly in the open browser editor. The current server exposes **91 tools**; the
 running server's `tools/list` response is the source of truth.
 
 ---
@@ -118,6 +118,7 @@ the recursive dependencies of its contents; instances expand automatically at ru
 | Tool | Purpose | Arguments |
 |---|---|---|
 | `create_prefab` | Save an entity subtree as a prefab asset and turn the source entity into a linked instance. Returns `{prefabId, name}` | `entity?` (selected entity by default) |
+| `create_prefab_variant` | Create a reusable Prefab Variant inheriting from an existing prefab with custom property/node overrides | `basePrefab`, `name?`, `overrides?` |
 | `instantiate_prefab` | Add a prefab instance by ID or name | `prefab`, `position?` |
 | `update_prefab` | Apply an instance to the prefab asset and update **all** live instances | `entity?` (selected entity by default) |
 | `manage_prefab_overrides` | Inspect, set, apply (push local overrides to base `.nibprefab` and sync scene instances), or revert local `prefabOverrides` on a linked prefab instance | `entity?`, `action?` (`inspect`\|`compute`\|`apply`\|`revert`\|`set`), `targetPath?`, `overrides?` |
@@ -199,13 +200,18 @@ strokes keep their single patch step. This lets later scene edits reconstruct th
 | `paint_tilemap` | Edit a `Tilemap2D` grid on an entity: set single or batch tiles, `floodFill` a region, `applyAutotile` 4-bit bitmask rules, clear tiles, or rebuild merged 2D physics colliders (`buildMergedColliderRects`) | `entity`, `action?` (`set`\|`fill`\|`autotile`\|`clear`\|`build_colliders`), `col?`, `row?`, `tileId?`, `tiles?`, `rebuildColliders?` |
 | `bake_navmesh` | Bake a 3D `NavMesh` from static scene geometry (`bakeNavMeshFromScene`), optionally configure an `OffMeshLink`, and return polygon/portal/link statistics | `entity?`, `walkableSlopeDeg?`, `agentHeight?`, `agentRadius?`, `maxStepHeight?`, `offMeshLink?` |
 | `scatter_foliage` | Scatter grass, shrubs, trees, or rocks inside a circle through the FOL foliage brush. Adds a `FoliageLayer` when absent; supports up to 5,000 instances in one lightweight layer | `entity`, `preset?` (grass\|bush\|tree\|rock\|pine), `center?` [x,y,z], `radius?`, `count?` (up to 5000), `scaleMin?`, `scaleMax?`, `clear?` |
+| `configure_state_machine` | Create or update a `StateMachine` FSM component from a built-in template or custom state/transition graph | `entity?`, `template?`, `graph?`, `initial?`, `autoStart?`, `variables?` |
+| `configure_data_table` | Inspect (`get`), initialize (`set`), upsert/delete rows, or import CSV on an entity `DataTable` component | `entity?`, `action?`, `template?`, `tableName?`, `schema?`, `rows?`, `rowId?`, `row?`, `csv?` |
+| `configure_camera_director` | Create or configure a `CameraDirector` component for smooth camera blends and `Spline3D` rails | `entity?`, `activeCameraName?`, `blendDuration?`, `blendEasing?`, `splineEntityName?`, `railSpeed?`, `railLoop?`, `railProgress?`, `railActive?`, `lookAtTarget?`, `lookAtOffset?` |
+| `configure_water3d` | Create or configure a `Water3D` animated Gerstner water surface with shoreline foam and buoyancy | `entity?`, `width?`, `depth?`, `segments?`, `deepColor?`, `shallowColor?`, `foamColor?`, `waveAmplitude?`, `waveFrequency?`, `waveSpeed?`, `foamAmount?`, `shoreDepth?`, `transparency?`, `flow?`, `rippleScale?`, `buoyancyEnabled?`, `buoyancyStrength?`, `castShadow?`, `receiveShadow?` |
 
 ### Scene and scripts
 
 | Tool | Purpose | Arguments |
 |---|---|---|
 | `update_scene_settings` | Patch `background`, `sky {zenith,horizon,ground}`, `fog {color,near,far}` (or `null`), `environment`, `postfx` (bloom, vignette, chromatic, grain, exposure, and color **grading** with temperature/tint −1..1, lift/gamma/gain RGB triples, a 256×16 PNG-strip LUT ID, and `lutAmount`), `quality {pixelRatio, shadows}`, `physics2d/3d`, and `camera2d`. Nested groups merge partially. Colors use `"#rrggbb"` | `settings` |
-| `new_scene` | Replace the current scene with `signalHarbor`, `fps`, `racing`, `arcade`, `cards`, `sandbox`, `jungle`, `dungeon`, `neonFrontier`, `horror`, `retroPs1`, `katanaShowcase`, `demoFootprints`, `rigShowcase`, `pbrGround`, `realFoliage`, `empty3d`, `empty2d` (Undo remains available; use the exact ID) | `preset` |
+| `new_scene` | Replace the current scene with `signalHarbor`, `fps`, `racing`, `arcade`, `cards`, `sandbox`, `jungle`, `dungeon`, `neonFrontier`, `horror`, `retroPs1`, `computeParticles`, `katanaShowcase`, `demoFootprints`, `rigShowcase`, `pbrGround`, `realFoliage`, `empty3d`, `empty2d` (Undo remains available; use the exact ID) | `preset` |
+| `list_presets` | List built-in genre scene presets with ID, name, description, and tags | — |
 | `write_script` | Create or update `class Name extends NIB.Script { static params={...}; start(){} update(dt){} fixedUpdate(dt){} }`. The script name must match its Latin-character class name. Returns the compilation result | `name`, `code` |
 | `attach_script` | Attach a script to an entity, optionally overriding `static params` | `entity`, `script`, `props?` |
 | `generate_typescript_defs` | Generate `nib.d.ts` TypeScript declarations for Engine v1.2.0 APIs and typed `static params` interfaces for all project scripts | `includeScripts?`, `writeToProject?`, `path?` |
@@ -219,13 +225,25 @@ strokes keep their single patch step. This lets later scene edits reconstruct th
 | `audio_play` | Play audio for listening or spatial verification. `beep` creates `{freq, freqEnd?, duration, type}`; alternatively, `asset` selects an audio asset and `position` enables 3D audio. On success returns `{ok:true, played, ctxState:"running", voices}`. When autoplay blocks the context, returns `{ok:false, reason:"audio-context-not-running", retry:"activate-editor"}`; click the editor and retry | `asset?`\|`beep?`, `bus?` (sfx\|music\|ui), `volume?`, `position?` [x,y,z] |
 | `audio_stop` | Stop every voice and music track with `stopAll` | — |
 | `set_audio_bus` | Adjust a live mixer bus without recreating components: volume, mute, reverb, or low-pass filter. In Edit mode the values persist in `settings.audio` through save, Play, and export. The master bus stores volume only | `bus` (master\|music\|sfx\|ui), `volume?`, `muted?`, `reverb?` {decay,wet}\|null, `lowpass?` {frequency,q}\|null |
+| `synthesize_sfx` | Synthesize a deterministic procedural WAV sound via `SfxSynth`, import it into Project Assets, and optionally bind it to an entity `AudioSource` | `preset?`, `params?`, `name?`, `sampleRate?`, `entity?`, `createAudioSource?` |
 
 ### Verification
 
 | Tool | Purpose | Arguments |
 |---|---|---|
 | `play_test` | Start an owned temporary Play from idle Edit, advance accelerated frames, then Stop. Inspect `ok`, `restored`, `framesRun`, `scriptErrors`, `runtimeErrors`, `consoleErrors` and `failures`. Existing Play/paused games and busy authoring refuse without being stopped | `seconds?` (default 4, 1/60 to 30) |
+| `simulate_input_playtest` | Drive scripted keyboard/mouse events (`keyDown`, `keyUp`, `mouseDown`, `mouseUp`, `click`) during an accelerated temporary Play session, sample observed entity transforms before/after, and restore Edit mode | `inputSequence`, `seconds?`, `observeEntities?`, `captureScreenshot?` |
+| `ai_checkpoint_begin` | Capture an explicit multi-tool AI rollback checkpoint before a sequence of scene edits | `label?` |
+| `ai_checkpoint_revert` | Revert the active scene atomically to an AI checkpoint (latest by default) | `id?` |
 | `screenshot` | Return JPEG GPU-canvas pixels without simulation; follows Edit or Scene View camera. DOM panels and game HUD are excluded | — |
+| `inspect_profiler` | Inspect engine backend, FPS, draw calls, triangles, entity/component counts, logical resource snapshot, and texture memory split (KTX2 vs uncompressed) | — |
+| `inspect_materials` | Inspect materials across scene `MeshRenderer` and `Sprite` entities plus scene post-processing (`tonemap`, `exposure`, `bloom`), sky, and fog | — |
+| `run_visual_qa` | Run a combined visual and telemetry QA check returning viewport screenshot, sampled pixel luminance/non-black coverage, profiler metrics, export budget summary, and optional short `play_test` burst | `seconds?`, `width?`, `height?`, `capturePlayFrame?` |
+| `diagnose_scene` | Audit the active scene and asset store for missing camera/lights, duplicate entity names, empty `MeshRenderer` components, large uncompressed textures, draw call pressure, and AgX tone mapping hints, returning a 0–100 health score | — |
+| `autofix_scene` | Apply Scene Doctor repairs from idle Edit mode (camera, light, duplicate names, empty meshes, KTX2 compression, or optional `postfx-agx-hint` via `codes`) | `codes?` |
+| `batch_static_meshes` | Analyze, merge, or unmerge eligible static `MeshRenderer` groups sharing materials and shadow flags to cut draw calls non-destructively | `action?` (`batch`\|`unbatch`\|`analyze`), `minGroupSize?` |
+| `bake_lightmaps` | Generate non-overlapping UV2 atlas coordinates and bake CPU hemisphere sky/light GI + AO lightmaps onto static scene meshes | `resolution?`, `samples?`, `aoStrength?`, `bounceStrength?` |
+| `apply_shader_graph` | Compile a visual node `ShaderGraph` (GLSL + WGSL) from a preset template or custom node/edge JSON and assign it to an entity `MeshRenderer` | `entity?`, `template?`, `graph?` |
 | `eval_js` | Run arbitrary JavaScript in the editor context with `app` (EditorApp), `NIB` (engine), `engine`, and `scene` available. Code runs inside an async function, so use `return` | `code` |
 
 For a diagnostic pass, apply your script draft, finish previews, then call
@@ -248,7 +266,14 @@ cleanup; after timeout or cancellation, inspect current state before retrying.
 | Tool | Purpose | Arguments |
 |---|---|---|
 | `import_asset` | Download a supported file from the editor's current origin and import it through the real AssetStore. External origins/redirects, `.gltf`, empty files, and mismatched filename extensions are rejected. Folder-project success is verified by reading the file and `project.json`. A pre-publication failure is cleaned up; published partial state remains at a deterministic path for safe retry. After interruption, retry with the same `source`, `name`, unchanged source bytes, and `operationId`; a different binding is rejected | `source`, `operationId`, `name?` |
-| `export_game` | Build a reproducible standalone HTML file or ZIP project and publish the verified artifact to `Builds/` in a writable folder project through a private temporary file, file `fsync`, and exclusive commit. The path is deterministic for `name` and `operationId`; an unrelated existing file is never overwritten. The response includes `path`, `bytes`, `sha256`, `fileCount`, and `integrity`. After a lost response, retry with the same format/name, unchanged exporter state (identical bytes), and `operationId`; a changed path or payload receives `EOPID` | `format` (`html`\|`project`), `operationId`, `name?` |
+| `export_game` | Build a reproducible standalone HTML file, Vite project ZIP, prebuilt Static/itch.io ZIP, offline PWA ZIP, or Telegram Mini App ZIP and publish the verified artifact to `Builds/` in a writable folder project through a private temporary file, file `fsync`, and exclusive commit. The path is deterministic for `name` and `operationId`; an unrelated existing file is never overwritten. The response includes `path`, `bytes`, `sha256`, `fileCount`, and `integrity`. After a lost response, retry with the same format/name, unchanged exporter state (identical bytes), and `operationId`; a changed path or payload receives `EOPID` | `format` (`html`\|`project`\|`static`\|`pwa`\|`telegram`), `operationId`, `name?` |
+| `analyze_export_budget` | Inspect estimated export bundle sizes across runtime profile, scenes, scripts, textures (KTX2 vs uncompressed), models, audio, and fonts, returning largest assets and compression warnings | — |
+| `compress_texture_ktx2` | Compress an uncompressed project texture asset into a KTX 2.0 container (BC1/BC3/RGBA8 + ZLIB) using built-in browser compression and optionally rebind scene references | `assetId?`, `name?`, `format?`, `srgb?`, `mipmaps?`, `rebindReferences?` |
+| `inspect_ui` | List all `UICanvas`, `UIElement`, and `BitmapFont2D` entities with anchors, layout bounds, text, visibility, and styling | — |
+| `create_ui_element` | Create a `UICanvas`, `UIElement` (`panel`, `label`, `button`, `image`, `bar`, `scroll`, `input`), or `BitmapFont2D` (`bitmap_text`) node with durable Undo | `kind`, `name?`, `parent?`, `text?`, `x?`, `y?`, `width?`, `height?`, `color?`, `background?`, `fontSize?` |
+| `list_projects` | List disk folder projects exposed by the local project server and identify the currently open project | — |
+| `open_project` | Open an existing folder project by single folder name from idle Edit mode | `name` |
+| `create_project` | Create and open a new folder project by single folder name from idle Edit mode | `name` |
 
 ### Batch
 

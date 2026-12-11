@@ -1,19 +1,19 @@
 # NIB documentation
 
-**NIB 1.2.2 · Stable release** · [Published downloads](https://github.com/MooradXO/NIB-Editor/releases/latest) · [Home](../README.md) · [Ask a question](https://github.com/MooradXO/NIB-Editor/discussions)
+**NIB 1.3.0 · Stable release** · [Published downloads](https://github.com/MooradXO/NIB-Editor/releases/latest) · [Home](../README.md) · [Ask a question](https://github.com/MooradXO/NIB-Editor/discussions)
 
-These guides accompany the 1.2.2 browser-editor build.
+These guides accompany the 1.3.0 browser-editor build.
 
 ## Development and release channels
 
 | Channel | Identity and documentation scope |
 | --- | --- |
-| Browser editor 1.2.2 | The compiled ZIP and matching guides distributed through [NIB-Editor](https://github.com/MooradXO/NIB-Editor/releases/tag/v1.2.2). See the [1.2.2 changelog](../CHANGELOG.md#122---2026-12-03). |
+| Browser editor 1.3.0 | The compiled ZIP and matching guides distributed through [NIB-Editor](https://github.com/MooradXO/NIB-Editor/releases/tag/v1.3.0). See the [1.3.0 changelog](../CHANGELOG.md#130---2026-12-11). |
 | Private main | The accepted source commit and CI identify the source build. Source/package instructions do not imply a public SDK. |
 | Local desktop development | [NIB Desktop Development](DESKTOP-DEVELOPMENT.md), Windows x64, separate profile and signed development artifacts; no stable desktop installer is included in the browser ZIP. |
 
 Record the source commit and artifact SHA-256 when qualifying a build. Building a
-publication candidate does not upload it or change GitHub Latest. Historical 1.2.1, 1.2.0, 1.1.0
+publication candidate does not upload it or change GitHub Latest. Historical 1.2.2, 1.2.1, 1.2.0, 1.1.0
 and 1.0.1 downloads retain their original bytes. Measured coverage and remaining limits
 are listed in [Compatibility](COMPATIBILITY.md#private-development-coverage).
 
@@ -28,7 +28,7 @@ These guides describe the downloadable Editor. No source checkout or public npm 
 2. [Meet the editor](06-GETTING-STARTED.md) — panels, create/save/reopen, Play and exports.
 3. [Your first game](FIRST-GAME.md) — build Collect Three from Empty 3D, add rules, win/lose/retry and a local best.
 4. [Write game scripts](SCRIPTING.md) — lifecycle, parameters, input, entities, UI and cleanup.
-5. [Explore the preset gallery](PRESETS.md) — ten games, six showcases and two empty templates.
+5. [Explore the preset gallery](PRESETS.md) — ten games, seven showcases and two empty templates.
 
 ![NIB editor running Port Azure](https://raw.githubusercontent.com/MooradXO/NIB-Editor/main/docs/media/racing.webp)
 
@@ -51,7 +51,7 @@ These guides describe the downloadable Editor. No source checkout or public npm 
 | Learn from a complete campaign | [Signal Harbor](19-CAMPAIGN.md) |
 | Adapt an arcade game | [Emberwatch](24-EMBERWATCH.md) |
 | Package a Windows game | [Windows export](23-NATIVE-WINDOWS.md) |
-| Connect an AI authoring client | [MCP setup](05-MCP-AI.md) and [all 66 MCP tools](../mcp/README.md) |
+| Connect an AI authoring client | [MCP setup](05-MCP-AI.md) and [all 91 MCP tools](../mcp/README.md) |
 
 ## Shipping and support
 
