@@ -1,6 +1,6 @@
 # NIB Desktop (unreleased development)
 
-This work does not replace the 1.2.2 browser distribution. Windows x64 has been tested locally; clean-VM and other native OS-scale qualification remain unverified. See [private development coverage](COMPATIBILITY.md#private-development-coverage). Test builds and installers carry `UNRELEASED` in their filenames and use a separate **NIB Desktop Development** application-data directory.
+This work does not replace the 1.3.0 browser distribution. Windows x64 has been tested locally; clean-VM and other native OS-scale qualification remain unverified. See [private development coverage](COMPATIBILITY.md#private-development-coverage). Test builds and installers carry `UNRELEASED` in their filenames and use a separate **NIB Desktop Development** application-data directory.
 
 ## Running and installing
 

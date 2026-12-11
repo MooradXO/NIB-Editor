@@ -2,7 +2,7 @@
 
 [Documentation](README.md) · [Download NIB](https://github.com/MooradXO/NIB-Editor/releases/latest)
 
-NIB 1.2.2 includes **ten small games, six showcases and two empty templates**.
+NIB 1.3.0 includes **ten small games, seven showcases and two empty templates**.
 Open **File → New Scene (Genres)…**, select the **menu name** below and confirm **Create**, then Play.
 Save existing work before replacing a scene. Screenshots show the real stable Editor in Play;
 these are included examples, not claims about every game you can make.
@@ -154,13 +154,22 @@ The Last Shift: explore a decaying pumping station, recover three fuses, start t
 
 **Menu name:** Retro/PS1 (Demo) · **3D**
 
-Retro-pack showcase in a PlayStation 1-style courtyard with 16-color RGB555 CLUT textures, dithered 320x240 pixelation and 4:3 framing, vertex-snapped polygon wobble, affine textures, subtractive shadows, a flaming torch, dense fog, and an SDF title. All retro settings are available under Post-Processing.
+Retro-pack showcase in a subdivided PlayStation 1 stone sanctum courtyard with 16-color RGB555 CLUT textures, dithered 320x240 pixelation, 4:3 CRT framing, controllable affine UV warp and CRT scanlines/curvature, subtractive shadows, flaming braziers, `CameraDirector` flythrough, and a retro Memory-Card HUD. All retro controls are also available under Post-Processing.
 
-- **Controls:** Use the scene controls and Inspector; inspect Post-Processing for retro settings.
-- **Learn:** Pixelation, dithering, affine textures, vertex snapping and stylized fog.
-- **Customize:** Stop and adjust the scene's retro settings, fog or Sun intensity.
-  The courtyard objects and textures are generated on Play by the saved
-  `RetroPs1Demo` script; edit that script to change their layout or title.
+- **Controls:** Keys `1` (Affine UV), `2` (CRT Scanlines), `3` (Vertex Jitter), `4` (4:3 Framing), `C` (Director Tour / Orbit), or click the HUD buttons.
+- **Learn:** Pixelation, dithering, controllable affine textures, CRT scanlines/curvature, vertex snapping and stylized fog.
+- **Customize:** Stop and adjust the scene's retro settings, fog or Sun intensity directly in the visible courtyard scene; edit `RetroPs1Demo` for texture generation and HUD behavior.
+- **Guide:** [Open the relevant walkthrough](09-EFFECTS.md).
+
+### GPU Particle Forge
+
+**Menu name:** GPU Particle Forge · **3D**
+
+Real-time GPU compute particle showcase powered by `ComputeParticles3D` and `WebGPUComputeParticles` (running WGSL compute workgroups on WebGPU with seamless CPU fallback on WebGL2). Features three layered particle emitters (9,216 particles total), a levitating `ShaderGraph` energy core, `AgX` + Bloom post-processing, `CameraDirector` spline orbits, `SfxSynth` chimes, and live formation controls.
+
+- **Controls:** Keys `1`–`4` or HUD buttons switch formations (`Plasma Forge`, `Zero-G Nebula`, `Gravity Well`, `Twin Helix`); `Space` triggers a shockwave burst; `C` toggles `CameraDirector` tour vs orbit.
+- **Learn:** `ComputeParticles3D`, `ShaderGraph` materials, `CameraDirector` spline rails, `SfxSynth`, and AgX bloom staging.
+- **Customize:** Adjust particle counts, gravity, drag and spread on `Plasma Fountain`, `Solar Corona` and `Astral Nebula`, or edit `ComputeForgeDemo` for custom force fields.
 - **Guide:** [Open the relevant walkthrough](09-EFFECTS.md).
 
 ### Blade Showcase

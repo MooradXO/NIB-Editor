@@ -12,6 +12,21 @@ full-runtime update/rollback path remain development artifacts. They are not
 included as a stable desktop installer in the browser-editor release. See
 [desktop development](docs/DESKTOP-DEVELOPMENT.md) for qualification and limits.
 
+## [1.3.0] - 2026-12-11
+
+### Added
+
+- **2D Studio Upgrade**: added `SpriteAnimator` grid clip helpers (`autoplay`, `start()`, `remove()`, `listClips()`, `setGridClip()`), the floating `SpriteAnimationEditor` UI panel, `Tilemap2D.animatedTiles` frame cycling, and `LightOccluder2D` shadow casting/occlusion for `Light2D` with per-frame occluder segment caching.
+- **WebGPU Device-Lost Recovery**: added automatic WebGPU `device.lost` recovery (`autoRecoverDevice`, `WebGPUDevice.prototype.recreateDevice`), opt-in `autoRecoverWebGPU` across `CanvasGameRuntime` and `editor/export/runtimeController.js`, and editor recovery via `recoverEditorWebGPU`.
+- **3D Worlds, Lighting & Water Authoring**: added `StaticBatcher`, `LightmapBaker`, and `Water3D` along with the dedicated `configure_water3d` MCP tool (bringing the registry to 91 MCP tools), plus AgX tonemapping (`tonemap: "agx"`) in 3D presets and `LightOccluder2D` shadows in 2D presets.
+- **Visual Node Graphs & Prefab Variants**: added `ShaderGraph` + `ShaderGraphEditor`, `StateMachine` + `LogicGraphEditor`, and `Prefab` variant inheritance.
+- **Procedural Audio, Data Tables & Camera Director**: added procedural `SfxSynth`, `DataTable` assets + editor, and `CameraDirector` camera sequencing.
+- **AI-First Playtest, Visual Diff & Export Workflows**: added `simulate_input_playtest`, `ai_checkpoint_*`, `visualDiff` visual regression checks, and Static Web / PWA / Telegram Mini App export tooling (`395` headless regression tests + P0 checks).
+
+### Fixed
+
+- **Hardening & Protocol Stability**: switched Electron Desktop `nib://` routing to `isolated.protocol.handle`, guarded `autoRecoverWebGPU` against concurrent promise races, hardened `<dialog>` cleanup on close, and kept the `nib-runtime-2d.js` bundle under the `< 200,000 B` gzip budget.
+
 ## [1.2.2] - 2026-12-03
 
 ### Added

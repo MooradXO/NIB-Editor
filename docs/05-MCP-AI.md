@@ -2,7 +2,7 @@
 
 [Documentation](README.md) · [Preset gallery](PRESETS.md)
 
-NIB includes a local MCP server with 66 MCP tools. The server runs over stdio and connects to an open
+NIB includes a local MCP server with 91 MCP tools. The server runs over stdio and connects to an open
 editor through a loopback-only bridge. It is designed for bounded project authoring and inspection,
 not for remote machine administration.
 
@@ -17,17 +17,19 @@ ownership. It does not write directly to browser storage behind the editor's bac
 
 ## Tool groups
 
-- Project and scene lifecycle: create/open/save projects and scenes.
+- Project and scene lifecycle: create/open/save projects and scenes (`list_projects`, `open_project`, `create_project`).
+- UI and creator workflows: inspect and author UI trees with `inspect_ui` and `create_ui_element`.
 - Entity authoring: create, update, parent, duplicate, and delete entities.
-- Components and scripts: attach/configure components, project scripts, and `generate_typescript_defs`.
+- Components and scripts: attach/configure components, `configure_state_machine`, `configure_data_table`, `configure_camera_director`, `configure_water3d`, project scripts, and `generate_typescript_defs`.
 - Navigation and 2D tilemaps: `bake_navmesh` and `paint_tilemap`.
-- Prefabs: `create_prefab`, `instantiate_prefab`, `update_prefab`, `list_prefabs`, and `manage_prefab_overrides`.
+- Prefabs: `create_prefab`, `create_prefab_variant`, `instantiate_prefab`, `update_prefab`, `list_prefabs`, and `manage_prefab_overrides`.
 - Terrain and foliage: `create_terrain`, `terrain_raise`, paint, smooth, and foliage operations.
-- Assets: `import_asset` plus project-asset inspection and assignment.
+- Assets and audio: `import_asset`, `synthesize_sfx`, plus project-asset inspection and assignment.
 - Effect resources: read/validate/save/place `.nibfx` definitions and import prepared packages
   with `effect_get`, `effect_validate`, `effect_save`, `effect_instantiate`, and `effect_package_import`.
-- Time and play: timeline operations, `play_test`, stop, and runtime inspection.
-- Export: `export_game` for supported editor export targets.
+- Time and play: timeline operations, `play_test`, stop, and runtime inspection (`inspect_profiler`, `inspect_materials`, `run_visual_qa`, `diagnose_scene`, `autofix_scene`, `batch_static_meshes`, `bake_lightmaps`, `apply_shader_graph`).
+- Presets and templates: list built-in scene presets with `list_presets` and load them with `new_scene`.
+- Export and budgets: `export_game` for supported editor export targets, `analyze_export_budget` for pre-export size breakdowns, and `compress_texture_ktx2` to convert uncompressed project textures to KTX2.
 - Batch operations: `batch` executes a bounded set of validated operations with transaction behavior.
 
 The running server's `tools/list` response supplies the exact schemas. See [mcp/README.md](../mcp/README.md) for the full

@@ -1,10 +1,11 @@
 # Getting started with NIB Editor
 
-NIB is distributed in three ways on [Releases](https://github.com/MooradXO/NIB-Editor/releases):
+NIB is distributed in four ways on [Releases](https://github.com/MooradXO/NIB-Editor/releases):
 
 1. **Windows Desktop Installer (`NIB-<version>-Windows-x64-Setup.exe`)** — recommended on Windows (no Node.js required, includes built-in updates).
 2. **Browser Editor Archive (`NIB-<version>.zip`)** — runs in desktop Chromium on Windows, macOS, and Linux with Node.js 22.12+.
 3. **2D SDK Starter Kit (`NIB-<version>-2D-SDK-Starter.zip`)** — standalone Vite + JS/TS starter for code-first 2D games without the visual editor.
+4. **3D SDK Starter Kit (`NIB-<version>-3D-SDK-Starter.zip`)** — standalone Vite + JS/TS starter for code-first 3D games without the visual editor.
 
 Do not choose GitHub's automatic **Source code** ZIP — it only contains this documentation repository, not the editor.
 
@@ -59,6 +60,12 @@ players opening a hosted exported game.
 2. Run `npm install` followed by `npm run dev` (or `npm run build` for production).
 3. Import the lightweight 2D runtime directly from `@mooradxo/nib/2d` with full TypeScript / VS Code IntelliSense support.
 
+## Option 4 — 3D SDK Starter Kit (Code-First Vite + JS/TS)
+
+1. Download **`NIB-<version>-3D-SDK-Starter.zip`** from [Releases](https://github.com/MooradXO/NIB-Editor/releases/latest) and extract it.
+2. Run `npm install` followed by `npm run dev` (or `npm run build` for production).
+3. Import the compiled 3D runtime directly from `@mooradxo/nib` with full TypeScript / VS Code IntelliSense support.
+
 ## Make, save and test a game
 
 Follow [Meet the editor](docs/06-GETTING-STARTED.md) for a panel tour, then
@@ -84,7 +91,7 @@ without an AI account or MCP client.
 ## Export your game
 
 Stop Play and choose **File → Export Game (Single HTML)**. Test the downloaded HTML independently.
-Pure 2D projects automatically use the lightweight 2D runtime profile (~658 KB raw / ~198 KB gzip) with
+Pure 2D projects automatically use the lightweight 2D runtime profile (~193 KB gzip) with
 mobile safe-area layout and iOS touch audio unlock. Browser audio may need a click or tap before it starts.
 
 For **Export Game (Web Project .zip)**, extract the exported game into its own folder. This build
