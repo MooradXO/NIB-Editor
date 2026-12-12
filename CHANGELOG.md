@@ -12,6 +12,13 @@ full-runtime update/rollback path remain development artifacts. They are not
 included as a stable desktop installer in the browser-editor release. See
 [desktop development](docs/DESKTOP-DEVELOPMENT.md) for qualification and limits.
 
+## [1.3.1] - 2026-12-12
+
+### Fixed
+
+- **Windows Desktop (`nib://editor` Protocol Origin Check)**: replaced `.origin === 'nib://editor'` in `tools/desktop/main.mjs` with `isAllowedDesktopOrigin()` (`tools/desktop/paths.mjs`) comparing `protocol`, `hostname`, `port`, and empty credentials, fixing the Node.js WHATWG `new URL('nib://...').origin === 'null'` `403 Forbidden` failure during startup and `1.2.2 -> 1.3.1` in-app auto-updates.
+- **Verification**: expanded `tests/integration/test-desktop-protocol-fetch.mjs` and verified live Electron startup + simulated trial update health check against the packaged Windows Desktop runtime.
+
 ## [1.3.0] - 2026-12-11
 
 ### Added
