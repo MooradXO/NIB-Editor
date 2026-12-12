@@ -2,11 +2,11 @@
 
 <p align="center"><strong>A visual editor for 2D and 3D browser games.</strong><br>Create levels, write gameplay, animate characters, add sound and publish your game.</p>
 
-<p align="center"><a href="https://github.com/MooradXO/NIB-Editor/releases/latest"><strong>Download 1.3.0</strong></a> · <a href="GETTING_STARTED.md">Get started</a> · <a href="docs/README.md">Documentation</a> · <a href="docs/PRESETS.md">Preset gallery</a> · <a href="https://github.com/MooradXO/NIB-Editor/discussions">Questions</a></p>
+<p align="center"><a href="https://github.com/MooradXO/NIB-Editor/releases/latest"><strong>Download 1.3.1</strong></a> · <a href="GETTING_STARTED.md">Get started</a> · <a href="docs/README.md">Documentation</a> · <a href="docs/PRESETS.md">Preset gallery</a> · <a href="https://github.com/MooradXO/NIB-Editor/discussions">Questions</a></p>
 
 ![NIB Editor running Apex Alpine GT (Port Azure), one of the included games](docs/media/racing.webp)
 
-**NIB 1.3.0 is stable.** Free personal and commercial game development under the [NIB license](LICENSE),
+**NIB 1.3.1 is stable.** Free personal and commercial game development under the [NIB license](LICENSE),
 with no mandatory subscription or royalties. Created and owned by **Murad Mammadov**, CEO of **ProjectAI**, Azerbaijan.
 
 ## Download and launch
@@ -14,22 +14,22 @@ with no mandatory subscription or royalties. Created and owned by **Murad Mammad
 Choose the package that matches how you want to work from [Releases](https://github.com/MooradXO/NIB-Editor/releases/latest):
 
 ### Option 1 — Windows Desktop Installer (Recommended on Windows)
-1. Download **[NIB-1.3.0-Windows-x64-Setup.exe](https://github.com/MooradXO/NIB-Editor/releases/download/v1.3.0/NIB-1.3.0-Windows-x64-Setup.exe)** (standalone Windows x64 app powered by Electron 44.6.0).
+1. Download **[NIB-1.3.1-Windows-x64-Setup.exe](https://github.com/MooradXO/NIB-Editor/releases/download/v1.3.1/NIB-1.3.1-Windows-x64-Setup.exe)** (standalone Windows x64 app powered by Electron 44.6.0).
 2. Run the installer and launch **NIB** from the Start Menu or Desktop shortcut — **no separate Node.js installation or terminal window is required**.
 3. **Built-in updates:** Future releases can be installed directly inside the app via **Updates → Check for updates** (with Ed25519 signature verification, pre-update project backup, and one-click rollback).
-   - *SmartScreen note:* The installer currently uses a self-signed certificate rather than a paid commercial EV certificate. If Windows SmartScreen displays *"Windows protected your PC"*, click **More info → Run anyway** (you can verify integrity against `NIB-1.3.0-Windows-x64-Setup.exe.sha256`).
+   - *SmartScreen note:* The installer currently uses a self-signed certificate rather than a paid commercial EV certificate. If Windows SmartScreen displays *"Windows protected your PC"*, click **More info → Run anyway** (you can verify integrity against `NIB-1.3.1-Windows-x64-Setup.exe.sha256`).
 
 ### Option 2 — Browser Editor Archive (Windows, macOS, Linux)
 1. Install [Node.js 24 LTS](https://nodejs.org/en/download), with **Add to PATH** enabled. Minimum: Node 22.12.
-2. Download **[NIB-1.3.0.zip](https://github.com/MooradXO/NIB-Editor/releases/download/v1.3.0/NIB-1.3.0.zip)** and extract the whole archive into a writable folder.
+2. Download **[NIB-1.3.1.zip](https://github.com/MooradXO/NIB-Editor/releases/download/v1.3.1/NIB-1.3.1.zip)** and extract the whole archive into a writable folder.
 3. On Windows double-click **start.bat**. On macOS/Linux run **sh start.sh**; see [platform qualification](docs/COMPATIBILITY.md).
 4. Keep the terminal open and visit **[localhost:8670/editor/](http://localhost:8670/editor/)** in a desktop Chromium browser.
 
 ### Option 3 — 2D SDK Starter Kit (Code-First Vite + JS/TS)
-- Prefer coding a 2D game directly in VS Code without the visual editor? Download **[NIB-1.3.0-2D-SDK-Starter.zip](https://github.com/MooradXO/NIB-Editor/releases/download/v1.3.0/NIB-1.3.0-2D-SDK-Starter.zip)**, extract it, and run `npm install && npm run dev`. It bundles the compiled `@mooradxo/nib` runtime tarball (`@mooradxo/nib/2d`) and TypeScript declarations.
+- Prefer coding a 2D game directly in VS Code without the visual editor? Download **[NIB-1.3.1-2D-SDK-Starter.zip](https://github.com/MooradXO/NIB-Editor/releases/download/v1.3.1/NIB-1.3.1-2D-SDK-Starter.zip)**, extract it, and run `npm install && npm run dev`. It bundles the compiled `@mooradxo/nib` runtime tarball (`@mooradxo/nib/2d`) and TypeScript declarations.
 
 ### Option 4 — 3D SDK Starter Kit (Code-First Vite + JS/TS)
-- Building a code-first 3D game in VS Code? Download **[NIB-1.3.0-3D-SDK-Starter.zip](https://github.com/MooradXO/NIB-Editor/releases/download/v1.3.0/NIB-1.3.0-3D-SDK-Starter.zip)**, extract it, and run `npm install && npm run dev`. It bundles the compiled `@mooradxo/nib` 3D runtime tarball and TypeScript declarations.
+- Building a code-first 3D game in VS Code? Download **[NIB-1.3.1-3D-SDK-Starter.zip](https://github.com/MooradXO/NIB-Editor/releases/download/v1.3.1/NIB-1.3.1-3D-SDK-Starter.zip)**, extract it, and run `npm install && npm run dev`. It bundles the compiled `@mooradxo/nib` 3D runtime tarball and TypeScript declarations.
 
 The editor distributions need **no npm install or engine build**. GitHub's automatic **Source code** ZIP contains this
 documentation repository, not the editor. [Setup and troubleshooting](GETTING_STARTED.md) · [Upgrade safely](docs/PUBLISHING.md#upgrade-the-editor)

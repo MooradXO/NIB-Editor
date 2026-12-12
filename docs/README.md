@@ -1,14 +1,14 @@
 # NIB documentation
 
-**NIB 1.3.0 · Stable release** · [Published downloads](https://github.com/MooradXO/NIB-Editor/releases/latest) · [Home](../README.md) · [Ask a question](https://github.com/MooradXO/NIB-Editor/discussions)
+**NIB 1.3.1 · Stable release** · [Published downloads](https://github.com/MooradXO/NIB-Editor/releases/latest) · [Home](../README.md) · [Ask a question](https://github.com/MooradXO/NIB-Editor/discussions)
 
-These guides accompany the 1.3.0 browser-editor build.
+These guides accompany the 1.3.1 browser-editor build.
 
 ## Development and release channels
 
 | Channel | Identity and documentation scope |
 | --- | --- |
-| Browser editor 1.3.0 | The compiled ZIP and matching guides distributed through [NIB-Editor](https://github.com/MooradXO/NIB-Editor/releases/tag/v1.3.0). See the [1.3.0 changelog](../CHANGELOG.md#130---2026-12-11). |
+| Browser editor 1.3.1 | The compiled ZIP and matching guides distributed through [NIB-Editor](https://github.com/MooradXO/NIB-Editor/releases/tag/v1.3.1). See the [1.3.1 changelog](../CHANGELOG.md#131---2026-12-12). |
 | Private main | The accepted source commit and CI identify the source build. Source/package instructions do not imply a public SDK. |
 | Local desktop development | [NIB Desktop Development](DESKTOP-DEVELOPMENT.md), Windows x64, separate profile and signed development artifacts; no stable desktop installer is included in the browser ZIP. |
 
